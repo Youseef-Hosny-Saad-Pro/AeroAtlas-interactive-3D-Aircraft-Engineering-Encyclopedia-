@@ -1,0 +1,49 @@
+{
+  "component_id": "PROP-PYLON-L-FIT-R2",
+  "name": "Fitting R2 & Diagonal Brace",
+  "short_name": "Fitting R2",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Lower Aft Bulkhead Fitting", "R2 Diagonal Brace", "R2 Drag Strut"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Wing Attach Fittings",
+  "component_type": "Primary Forged Fitting & Diagonal Brace",
+  "aircraft_location": "Lower center face of Aft Bulkhead extending aft inside rear fairing",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figures 4 & 5" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Lower aft clevis fitting on the Aft Bulkhead paired with the long pocketed R2 Diagonal Brace, reacting longitudinal thrust/drag and pitching moment couples back into the rear wing box.",
+    "primary_functions": ["Provide lower rear pinned attachment point (Non-Fuse Pin)", "Transmit thrust/drag via the pocketed R2 Diagonal Brace", "Provide aft calibrated Fuse Pin overload interface"]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-FIT-R2-LUG", "name": "R2 Fitting (Aft Bulkhead Clevis)", "function": "Lower rear pinned interface", "material": { "designation": "Titanium alloy class", "type": "Metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Forging + CNC machining", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FIT-R2-NONFUSE", "name": "Non-Fuse Pin (Forward Brace Pivot)", "function": "High-margin pivot connecting R2 Diagonal Brace to R2 Fitting", "material": { "designation": "CRES / PH steel class", "type": "Steel alloy", "status": "ESTIMATED" }, "manufacturing_process": "Precision grinding & heat treatment", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FIT-R2-BRACE", "name": "R2 Diagonal Brace", "function": "Pocketed machined axial truss transferring thrust/drag aft toward rear wing spar", "material": { "designation": "Titanium alloy class (representative Ti-6Al-4V)", "type": "Metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Forging + pocket CNC machining", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FIT-R2-FUSE", "name": "Aft Fuse Pin", "function": "Calibrated breakaway shear pin at rear tip of R2 Diagonal Brace", "material": { "designation": "CRES / PH steel class", "type": "Steel alloy", "status": "ESTIMATED" }, "manufacturing_process": "Precision grinding & heat treatment", "status": "DOCUMENTED" }
+  ],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative class)", "type": "Titanium alloy", "rationale": "High specific axial stiffness and corrosion resistance; exact A220 grade requires OEM verification.", "status": "ESTIMATED" }],
+  "engineering_properties": { "load_types": ["Axial Thrust/Drag", "Tension/Compression", "Bearing"], "structural_role": "Aft diagonal brace & lower attach fitting", "dimensions_note": "ESTIMATED from Figures 4 & 5.", "mass_note": "UNKNOWN" },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-AFTBLK", "target_name": "Aft Bulkhead", "interface_type": "Bolted lug", "description": "Mounted to lower central boss of Aft Bulkhead.", "load_transfer": ["Drag", "Vertical"], "status": "DOCUMENTED" },
+    { "target_id": "WING-L-BOX", "target_name": "Left Wing Box Structure", "interface_type": "Pin joint (Fuse Pin)", "description": "R2 Diagonal Brace extends aft to attach beneath the wing rear box.", "load_transfer": ["Thrust", "Drag"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [{ "from_id": "PROP-PYLON-L-FIT-R2", "to_id": "WING-L-BOX", "load_type": "Thrust/Drag", "description": "Axial drag and thrust transfer aft along the R2 Diagonal Brace.", "status": "EDUCATIONAL", "points": [[-5.6, -1.0, -0.15], [-5.6, -0.92, -1.62]] }],
+  "manufacturing": { "processes": ["Closed-die forging", "5-axis pocket CNC machining"], "joining_methods": ["Non-Fuse Pin (forward) + calibrated Fuse Pin (aft) + flanged bolts"], "notes": "Clearly illustrated in Figure 5 with machined triangular lightening pockets along the truss." },
+  "educational_content": {
+    "basic_explanation": "Fitting R2 sits on the back bottom corner of the torque box and anchors a long lightened metal arm—the R2 Diagonal Brace—that reaches straight back under the wing to resist forward engine thrust and aerodynamic drag.",
+    "engineering_explanation": "By pinning the R2 Diagonal Brace in pure axial tension/compression between a forward Non-Fuse Pin on the Aft Bulkhead and an aft Fuse Pin at the wing interface, it reacts longitudinal thrust/drag cleanly without inducing heavy bending across the pylon tail.",
+    "advanced_explanation": "Pocketed machined I-section truss geometry maximizes Euler buckling resistance (critical for reverse-thrust compression cases) while trimming dead weight. The aft Fuse Pin works in concert with the R1, R3, and R4 fuse pins for safe engine separation under extreme overload.",
+    "engineering_significance": "Signature aft longitudinal load member shown explicitly in Figure 5.",
+    "manufacturing_notes": "Requires replaceable hardened bushings, tight bore concentricity, and volumetric NDT across the machined pocket fillets."
+  },
+  "drawings": [
+    { "title": "A220 Figure 5: Pylon-To-Wing Attachments", "figure_code": "ATA 54-50 Fig. 5", "asset_path": "/assets/aistudio/image_2a158303.png", "caption": "R2 Fitting, Non-Fuse Pin, pocketed R2 Diagonal Brace, and aft Fuse Pin.", "highlight_note": "Direct visual match." },
+    { "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "Fitting R2 labeled at the bottom edge of Aft Bulkhead.", "highlight_note": "Direct visual match." }
+  ],
+  "references": [
+    { "id": "REF-FIG5", "title": "A220 Figure 5: Pylon-To-Wing Attachments", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_2a158303.png" },
+    { "id": "REF-FIG4", "title": "A220 Figure 4: Pylon Torque Box", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }
+  ],
+  "related_systems": ["Aft Bulkhead", "R7 & R8 Links", "Left Wing Box"],
+  "data_confidence": "DOCUMENTED labels & topology (Figs. 4 & 5); ESTIMATED geometry.",
+  "verification_status": "DOCUMENTED"
+}

@@ -1,0 +1,35 @@
+{
+  "component_id": "PROP-PYLON-L-FRM1",
+  "name": "Torque Box Frame 1",
+  "short_name": "Frame 1",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Internal Rib 1", "Forward Intermediate Frame"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Internal Structural Frame",
+  "aircraft_location": "Forward bay of pylon torque box, first frame aft of FEMB",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Maintains torque box cross-sectional geometry and subdivides side skins into buckling-resistant shear bays.",
+    "primary_functions": ["Stabilize Left and Right Side Skins against diagonal shear buckling", "Transfer local fairing/system bracket loads into the box", "Preserve rectangular section geometry under torsion"]
+  },
+  "constituent_parts": [{ "id": "PROP-PYLON-L-FRM1-WEB", "name": "Pocketed Frame Web", "function": "Transverse stiffness divider", "material": { "designation": "Titanium / aluminum alloy class", "type": "Metallic alloy", "status": "UNKNOWN" }, "manufacturing_process": "CNC machined from plate", "status": "DOCUMENTED" }],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Titanium alloy class (representative)", "type": "Titanium alloy", "rationale": "Exact frame alloy requires OEM documentation.", "status": "ESTIMATED" }],
+  "engineering_properties": { "load_types": ["In-plane Shear", "Compression", "Stabilization"], "structural_role": "Transverse stabilizing frame", "dimensions_note": "ESTIMATED from Figure 4.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "PROP-PYLON-L-SKIN-R", "target_name": "Right Side Skin", "interface_type": "Fastened skin", "description": "Perimeter shear flange riveted to side skins.", "load_transfer": ["Shear"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["5-axis CNC machining"], "joining_methods": ["Perimeter shear rivets / lockbolts"], "notes": "Open cutouts route hydraulic, fuel, and electrical lines through the box interior." },
+  "educational_content": {
+    "basic_explanation": "Frame 1 is an internal metal cross-wall inside the pylon box, much like a rib inside a wing or a bulkhead inside a ship.",
+    "engineering_explanation": "Without internal frames, thin torque-box side skins would collapse inward under twisting loads (lozenging) and buckle under vertical shear.",
+    "advanced_explanation": "Intermediate frames reduce the effective unsupported panel length a in the plate buckling formula, multiplying critical shear buckling stress inversely with the square of bay spacing.",
+    "engineering_significance": "Directly visible in the Figure 4 cutaway immediately aft of FEMB.",
+    "manufacturing_notes": "Monolithic machining avoids clip-and-angle assembly tolerances."
+  },
+  "drawings": [{ "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "Frame 1 labeled aft of FEMB.", "highlight_note": "Toggle Left Side Skin off to view." }],
+  "references": [{ "id": "REF-FIG4", "title": "A220 Figure 4: Pylon Torque Box", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }],
+  "related_systems": ["Frame 2", "Frame 3", "Torque Box"],
+  "data_confidence": "DOCUMENTED label; ESTIMATED geometry.",
+  "verification_status": "DOCUMENTED"
+}

@@ -1,0 +1,45 @@
+{
+  "component_id": "WING-L-BOX",
+  "name": "Left Wing Box Structure",
+  "short_name": "Wing Box (LH)",
+  "ata_chapter": "ATA 57",
+  "alternative_names": ["Primary Wing Torque Box", "Spar & Rib Grid"],
+  "category": "Wing Assembly",
+  "subcategory": "Left Wing — Primary Structure",
+  "component_type": "Closed Multi-Rib Torque Box",
+  "aircraft_location": "Left wing interior between front and rear spars, root to wingtip",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "Educational Wing Box Twin" },
+  "hierarchy": { "parent_id": "WING-L", "children": [], "depth": 3 },
+  "engineering_description": {
+    "purpose": "Primary load-bearing spine of the left wing consisting of front spar, rear spar, transverse ribs, and titanium pylon attach brackets.",
+    "primary_functions": ["Carry full wing bending moment and shear to center wing box", "Support underwing engine pylon attach fittings R1, R3, R4", "Enclose integral fuel tank bays and baffle fuel slosh"]
+  },
+  "constituent_parts": [
+    { "id": "WING-L-FSPAR", "name": "Front Spar", "function": "Forward primary shear & bending wall", "material": { "designation": "CFRP composite spar", "type": "Composite laminate", "status": "DOCUMENTED" }, "manufacturing_process": "RTI / AFP layup", "status": "DOCUMENTED" },
+    { "id": "WING-L-RSPAR", "name": "Rear Spar", "function": "Aft primary shear wall & flap/aileron hinge support", "material": { "designation": "CFRP composite spar", "type": "Composite laminate", "status": "DOCUMENTED" }, "manufacturing_process": "RTI / AFP layup", "status": "DOCUMENTED" },
+    { "id": "WING-L-RIBS", "name": "Wing Ribs (14 representative bays)", "function": "Airfoil shape & fuel slosh baffles", "material": { "designation": "Metallic / composite class", "type": "Structural rib", "status": "EDUCATIONAL" }, "manufacturing_process": "CNC machined / composite molding", "status": "EDUCATIONAL" }
+  ],
+  "materials": [
+    { "material_id": "MAT-CFRP-EPOXY", "designation": "CFRP Composite Wing Box", "type": "Carbon-fiber composite", "rationale": "High specific stiffness for high-aspect-ratio A220 wing.", "status": "DOCUMENTED" },
+    { "material_id": "MAT-TI-6AL4V", "designation": "Titanium Pylon Brackets", "type": "Titanium alloy", "rationale": "Galvanic & load compatibility interfacing CFRP wing box with engine pylon lugs.", "status": "ESTIMATED" }
+  ],
+  "engineering_properties": { "load_types": ["Root Bending", "Shear", "Torsion", "Concentrated Pylon Reaction"], "structural_role": "Primary airframe torque box", "dimensions_note": "ESTIMATED rib count & geometry for visualization.", "mass_note": "UNKNOWN" },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-FIT-R1", "target_name": "Fitting R1", "interface_type": "Pin joint", "description": "Forward pylon attach lug pins into wing front-spar bracket.", "load_transfer": ["Vertical", "Side"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-PYLON-L-FIT-R34", "target_name": "Fittings R3 & R4", "interface_type": "Pin joint", "description": "Twin aft pylon lugs pin into wing mid-box bracket.", "load_transfer": ["Vertical", "Torsion"], "status": "DOCUMENTED" },
+    { "target_id": "FUS-FRAMES", "target_name": "Fuselage Center Carry-Through", "interface_type": "Structural bulkhead", "description": "Continuous wing root splice carries bending across belly.", "load_transfer": ["Bending", "Shear"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Resin Transfer Infusion", "CNC machining", "Titanium bracket assembly"], "joining_methods": ["Bolted shear ties & wet-sealed fuel tank joints"], "notes": "Individual wing ribs can be expanded as separate files in Phase 4." },
+  "educational_content": {
+    "basic_explanation": "Inside the wing, two big rails (front and rear spars) connected by cross ribs form a strong hollow box that keeps the wings from folding upward in flight.",
+    "engineering_explanation": "Engine weight hanging beneath the wing partially relieves upward aerodynamic root bending moment during 1g cruise, reducing required wing-box thickness.",
+    "advanced_explanation": "Wing-box torsion couples strongly with swept-wing bending (wash-out effect): as the wing bends upward, aerodynamic incidence drops slightly, providing beneficial passive gust alleviation.",
+    "engineering_significance": "Primary structural receiver of all Airbus A220 Engine Pylon loads.",
+    "manufacturing_notes": "Integral titanium brackets prevent delamination of composite spars under concentrated pylon bolt loads."
+  },
+  "references": [{ "id": "REF-A220-WING", "title": "Airbus A220 Wing Structural Overview", "source": "Public manufacturer release", "type": "Manufacturer Public Info" }],
+  "related_systems": ["Left Engine Pylon", "Control Surfaces", "Fuel Tanks"],
+  "data_confidence": "DOCUMENTED concept; ESTIMATED rib count & geometry.",
+  "verification_status": "DOCUMENTED"
+}

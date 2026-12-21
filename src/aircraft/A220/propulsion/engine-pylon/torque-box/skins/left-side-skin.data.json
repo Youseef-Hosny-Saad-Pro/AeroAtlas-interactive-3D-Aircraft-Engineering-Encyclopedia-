@@ -1,0 +1,49 @@
+{
+  "component_id": "PROP-PYLON-L-SKIN-L",
+  "name": "Left Side Skin (Torque Box)",
+  "short_name": "Left Side Skin",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Port Torque Box Side Skin", "Outer Shear Web"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Primary Structural Member",
+  "aircraft_location": "Outboard (-X) vertical face of the left engine pylon torque box",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figures 3 & 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Vertical shear web closing the outboard face of the pylon torque box; removed in Figure 4 for internal frame inspection.",
+    "primary_functions": ["Carry vertical engine weight and thrust shear loads", "Close the torsion box against twist", "Provide aerodynamic outer loft foundation beneath fairings"]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-SKIN-L-PNL", "name": "Formed Side Skin Panel", "function": "Vertical shear panel", "material": { "designation": "Titanium sheet class (e.g., beta-Ti class)", "type": "Metallic sheet", "status": "ESTIMATED" }, "manufacturing_process": "Sheet forming & chemical milling", "status": "DOCUMENTED" }
+  ],
+  "materials": [{ "material_id": "MAT-TI-15333", "designation": "Beta-titanium sheet class (representative)", "type": "Titanium alloy", "rationale": "Exact A220 skin alloy grade is UNKNOWN and requires OEM verification.", "status": "ESTIMATED" }],
+  "engineering_properties": {
+    "load_types": ["Vertical Shear", "Torsional Shear Flow", "Bending"],
+    "structural_role": "Primary vertical shear web",
+    "dimensions_note": "ESTIMATED thickness and loft.",
+    "mass_note": "UNKNOWN"
+  },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-USCHORD", "target_name": "Upper Spar Chord", "interface_type": "Fastened skin", "description": "Riveted/bolted along upper horizontal seam.", "load_transfer": ["Shear"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-PYLON-L-FRM1", "target_name": "Frame 1", "interface_type": "Structural frame", "description": "Stabilized against buckling by internal Frames 1–3.", "load_transfer": ["Out-of-plane stability"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [],
+  "manufacturing": {
+    "processes": ["Contour forming", "Chemical milling for pocket weight reduction"],
+    "joining_methods": ["Lockbolts & interference-fit rivets"],
+    "notes": "Figure 4 explicitly notes: 'Left side skin removed for clarity.'"
+  },
+  "educational_content": {
+    "basic_explanation": "This outer metal wall closes the left side of the hollow pylon box. You can hide it with the 'Cutaway Skin' toggle to look straight inside the torque box just like Figure 4.",
+    "engineering_explanation": "The vertical side skins resist the largest portion of engine vertical weight and pitch-couple shear between the forward and aft mount stations.",
+    "advanced_explanation": "Thin vertical webs act as classical Wagner tension-field or shear-resistant beams. Internal frames divide the long skin into rectangular bays so diagonal compressive stress does not buckle the panel prematurely.",
+    "engineering_significance": "Removable visibility in the digital twin directly supports comparing the closed pylon (Figure 3) with the open torque box (Figure 4).",
+    "manufacturing_notes": "Chemical milling removes material from low-stress bay centers while retaining full pad thickness around fastener margins."
+  },
+  "drawings": [{ "title": "A220 Figure 3: Pylon", "figure_code": "CS1_CS3_5440_001", "asset_path": "/assets/aistudio/image_a2762268.png", "caption": "Shows Torque Box Side Skin installed.", "highlight_note": "Hidden in Figure 4 for internal clarity." }],
+  "references": [{ "id": "REF-FIG3", "title": "A220 Figure 3: Pylon", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_a2762268.png" }],
+  "related_systems": ["Right Side Skin", "Torque Box Frames 1–3"],
+  "data_confidence": "DOCUMENTED component; ESTIMATED alloy class & geometry.",
+  "verification_status": "DOCUMENTED"
+}

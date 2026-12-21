@@ -1,0 +1,96 @@
+{
+  "component_id": "PROP-PYLON-L-TBOX",
+  "name": "Pylon Torque Box Structure",
+  "short_name": "Torque Box",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Primary Pylon Box", "Strut Box Structure"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Primary Structural Subassembly",
+  "aircraft_location": "Center load-bearing core of the Engine Pylon between FEMB and Aft Bulkhead",
+  "aircraft_reference": {
+    "manufacturer": "Airbus",
+    "aircraft": "A220",
+    "configuration": "ATA 54-50 Figure 4 Reference"
+  },
+  "hierarchy": {
+    "parent_id": "PROP-PYLON-L",
+    "children": [
+      "PROP-PYLON-L-USWEB",
+      "PROP-PYLON-L-USCHORD",
+      "PROP-PYLON-L-LSWEB",
+      "PROP-PYLON-L-FEMB",
+      "PROP-PYLON-L-FRM1",
+      "PROP-PYLON-L-FRM2",
+      "PROP-PYLON-L-FRM3",
+      "PROP-PYLON-L-MIDBF",
+      "PROP-PYLON-L-AEMB",
+      "PROP-PYLON-L-AFTBLK",
+      "PROP-PYLON-L-SKIN-L",
+      "PROP-PYLON-L-SKIN-R",
+      "PROP-PYLON-L-FIT-R1",
+      "PROP-PYLON-L-FIT-R2",
+      "PROP-PYLON-L-FIT-R34",
+      "PROP-PYLON-L-LINK-R78"
+    ],
+    "depth": 3
+  },
+  "engineering_description": {
+    "purpose": "Closed thin-walled rectangular box beam that forms the main load-bearing spine of the pylon, resisting combined bending, vertical/lateral shear, and torsion between the engine mounts and wing attach fittings.",
+    "primary_functions": [
+      "React torsional moments from asymmetric thrust and side loads",
+      "Carry bending moment couples between upper and lower spar webs/chords",
+      "Maintain cross-sectional shape via internal frames and bulkheads",
+      "Provide anchor points for R1, R2, R3/R4, and R7/R8 structural fittings"
+    ]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-USWEB", "name": "Upper Spar Web", "function": "Upper horizontal shear membrane with inspection holes", "material": { "designation": "Titanium alloy class", "type": "Metallic alloy", "status": "DOCUMENTED" }, "manufacturing_process": "CNC machined / formed plate", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-USCHORD", "name": "Upper Spar Chord", "function": "Carries peak axial tension/compression bending flange loads", "material": { "designation": "Titanium alloy class", "type": "Metallic alloy", "status": "DOCUMENTED" }, "manufacturing_process": "Machined extrusion / forging", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-LSWEB", "name": "Lower Spar Web", "function": "Lower closing shear plate completing the torsion cell", "material": { "designation": "Titanium alloy class", "type": "Metallic alloy", "status": "DOCUMENTED" }, "manufacturing_process": "Machined plate with flanged cutouts", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-SKIN-R", "name": "Left & Right Side Skins", "function": "Vertical shear webs carrying main engine-to-wing vertical shear", "material": { "designation": "Titanium sheet class", "type": "Metallic sheet", "status": "DOCUMENTED" }, "manufacturing_process": "Formed sheet fastened to frames and chords", "status": "DOCUMENTED" }
+  ],
+  "materials": [
+    { "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative structural class)", "type": "Titanium alloy", "rationale": "Withstands elevated radiant engine temperatures and matches CFRP wing CTE/galvanic needs.", "status": "DOCUMENTED" }
+  ],
+  "engineering_properties": {
+    "load_types": ["Bending", "Torsion", "Vertical Shear", "Lateral Shear", "Axial"],
+    "structural_role": "Closed-cell primary torque box",
+    "design_philosophy": "Multi-bay fail-safe box; toggle Left Side Skin in viewer to inspect internal Frames 1–3, Mid Bulkhead Fitting, and AEMB.",
+    "critical_failure_modes": ["Shear web buckling", "Diagonal tension wrinkling", "Corner fastener pull-through"],
+    "dimensions_note": "ESTIMATED educational proportions matching Figure 4 silhouette.",
+    "mass_note": "UNKNOWN"
+  },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-FCSB", "target_name": "Fan Cowling Support Beam", "interface_type": "Structural bulkhead", "description": "Cantilevers forward from the FEMB front face.", "load_transfer": ["Vertical", "Bending"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-PYLON-L-AEMF", "target_name": "Aft Engine Mount Fitting", "interface_type": "Bolted lug", "description": "Bolts directly below the AEMB station.", "load_transfer": ["Thrust", "Vertical", "Torque"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [],
+  "manufacturing": {
+    "processes": ["5-axis CNC machining", "Sheet metal forming", "Assembly jig drilling"],
+    "joining_methods": ["Lockbolts", "Shear rivets", "Structural splice plates"],
+    "notes": "Cutaway in Figure 4 removes the left side skin to expose internal frames and fastener flanges."
+  },
+  "educational_content": {
+    "basic_explanation": "Think of the torque box as a strong hollow metal tube shaped to fit between the wing and the engine. Because it is closed on all four sides, it resists twisting far better than an open flat beam.",
+    "engineering_explanation": "Upper and lower spar webs together with the left and right side skins form a closed cell, divided by transverse frames (Frames 1–3) and heavy machined bulkheads (FEMB, Mid Bulkhead, AEMB, Aft Bulkhead). Circular flanged lightening holes reduce weight while keeping buckling stiffness high.",
+    "advanced_explanation": "Using Bredt-Batho theory for thin-walled closed sections, torsional stiffness GJ = 4·G·A_m² / ∮(ds/t). Even thin side skins dramatically raise torsional rigidity when properly stabilized against shear buckling by intermediate frames spaced so the panel aspect ratio a/b remains near unity.",
+    "engineering_significance": "Minimizes engine wobble/flutter coupling and ensures predictable load redistribution if one side skin experiences damage.",
+    "manufacturing_notes": "Fastener rows along the Upper Spar Chord tie skins and webs together with high fatigue margin."
+  },
+  "drawings": [
+    {
+      "title": "A220 ATA 54-50 — Figure 4: Pylon Torque Box",
+      "figure_code": "ATA 54-50 Fig. 4",
+      "asset_path": "/assets/aistudio/image_8c3994ae.png",
+      "caption": "Internal torque box layout with left side skin removed.",
+      "highlight_note": "Primary reference for Frames 1–3, spars, bulkheads, and R1–R8 fittings."
+    }
+  ],
+  "references": [
+    { "id": "REF-FIG4", "title": "A220 54-50 Pylons — Figure 4: Pylon Torque Box", "source": "User-supplied technical illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }
+  ],
+  "related_systems": ["Wing-to-Pylon Interface", "Engine Mounts"],
+  "data_confidence": "DOCUMENTED taxonomy; ESTIMATED geometry; UNKNOWN OEM alloy temper.",
+  "verification_status": "DOCUMENTED"
+}

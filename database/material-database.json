@@ -1,0 +1,145 @@
+{
+  "database_version": "1.0.0",
+  "disclaimer": "Representative typical aerospace reference properties from published handbooks (MMPDS / ASM Handbook / MIL-HDBK). Component-specific material grades for the Airbus A220 are only listed as verified where supported by public documentation; otherwise marked DOCUMENTED (general aerospace class) or UNKNOWN.",
+  "materials": [
+    {
+      "material_id": "MAT-TI-6AL4V",
+      "name": "Titanium Alloy — Ti-6Al-4V (Grade 5, Annealed)",
+      "category": "Titanium alloys",
+      "typical_aerospace_applications": ["Engine pylon bulkheads and primary fittings", "Landing gear components", "High-temperature fasteners and firewall structures", "Wing-to-pylon attach lugs"],
+      "properties": {
+        "density": { "value": "4,430", "unit": "kg/m³", "status": "DOCUMENTED" },
+        "youngs_modulus": { "value": "113.8", "unit": "GPa", "status": "DOCUMENTED" },
+        "poissons_ratio": { "value": "0.342", "unit": "—", "status": "DOCUMENTED" },
+        "yield_strength": { "value": "880", "unit": "MPa (typical)", "status": "DOCUMENTED" },
+        "ultimate_tensile_strength": { "value": "950", "unit": "MPa (typical)", "status": "DOCUMENTED" },
+        "shear_modulus": { "value": "44.0", "unit": "GPa", "status": "DOCUMENTED" },
+        "max_service_temp": { "value": "315–350", "unit": "°C continuous", "status": "DOCUMENTED" }
+      },
+      "applicable_processes": ["Closed-die forging", "5-axis CNC machining", "Superplastic forming", "Electron-beam / TIG welding", "Shot peening"],
+      "notes": "High strength-to-weight ratio, exceptional corrosion resistance (especially galvanic compatibility with CFRP), and retained strength near hot engine cores.",
+      "reference": "ASM Aerospace Specification Metals / MMPDS-14 representative baseline"
+    },
+    {
+      "material_id": "MAT-TI-15333",
+      "name": "Beta Titanium Alloy — Ti-15V-3Cr-3Sn-3Al (Typical Sheet Class)",
+      "category": "Titanium alloys",
+      "typical_aerospace_applications": ["Cold-formed pylon side skins", "Hot-zone secondary structural panels", "Formed brackets and ducts"],
+      "properties": {
+        "density": { "value": "4,760", "unit": "kg/m³", "status": "DOCUMENTED" },
+        "youngs_modulus": { "value": "105–110", "unit": "GPa (aged)", "status": "DOCUMENTED" },
+        "poissons_ratio": { "value": "0.32", "unit": "—", "status": "ESTIMATED" },
+        "yield_strength": { "value": "965–1,100", "unit": "MPa (aged range)", "status": "DOCUMENTED" },
+        "ultimate_tensile_strength": { "value": "1,030–1,200", "unit": "MPa (aged range)", "status": "DOCUMENTED" },
+        "max_service_temp": { "value": "290–315", "unit": "°C", "status": "ESTIMATED" }
+      },
+      "applicable_processes": ["Cold sheet forming", "Solution heat treat & aging", "Chemical milling", "Rivet/bolt assembly"],
+      "notes": "Listed as a representative aerospace beta-titanium sheet class; exact A220 pylon skin alloy temper requires OEM specification.",
+      "reference": "Published aerospace titanium alloy handbooks (general class)"
+    },
+    {
+      "material_id": "MAT-AL-LI-2195",
+      "name": "Aluminum-Lithium Alloy Class (e.g., 2195 / 2050 / 2199 Family)",
+      "category": "Aluminium alloys",
+      "typical_aerospace_applications": ["Commercial fuselage skin-stringer panels", "Wing skins and spars (lower density than conventional 2024/7075)", "Bulkheads and pressure frames"],
+      "properties": {
+        "density": { "value": "2,700–2,710", "unit": "kg/m³", "status": "DOCUMENTED" },
+        "youngs_modulus": { "value": "76–78", "unit": "GPa", "status": "DOCUMENTED" },
+        "poissons_ratio": { "value": "0.33", "unit": "—", "status": "DOCUMENTED" },
+        "yield_strength": { "value": "450–510", "unit": "MPa (temper dependent)", "status": "DOCUMENTED" },
+        "ultimate_tensile_strength": { "value": "520–560", "unit": "MPa (temper dependent)", "status": "DOCUMENTED" },
+        "max_service_temp": { "value": "120–150", "unit": "°C", "status": "DOCUMENTED" }
+      },
+      "applicable_processes": ["Rolling & stretch forming", "Friction stir welding", "Chemical milling", "CNC machining", "Anodizing & priming"],
+      "notes": "Public Airbus A220 disclosures confirm extensive aluminum-lithium fuselage construction; exact alloy temper per station is proprietary.",
+      "reference": "Public Airbus A220 structural overview; ASM aluminum-lithium property ranges"
+    },
+    {
+      "material_id": "MAT-CFRP-EPOXY",
+      "name": "Carbon-Fiber-Reinforced Polymer (CFRP — Toughened Epoxy Matrix)",
+      "category": "Carbon-fiber-reinforced polymers",
+      "typical_aerospace_applications": ["Primary wing box skins, spars, and ribs (e.g., A220 RTI wing)", "Empennage torque boxes", "Engine nacelle fan cowls and fairings", "Aft pressure bulkhead"],
+      "properties": {
+        "density": { "value": "1,550–1,600", "unit": "kg/m³", "status": "DOCUMENTED" },
+        "youngs_modulus": { "value": "130–160 (fiber dir.) / 45–65 (quasi-iso)", "unit": "GPa", "status": "DOCUMENTED" },
+        "poissons_ratio": { "value": "0.30 (quasi-iso)", "unit": "—", "status": "ESTIMATED" },
+        "ultimate_tensile_strength": { "value": "600–900 (quasi-iso) / 1,500+ (0°)", "unit": "MPa", "status": "DOCUMENTED" },
+        "max_service_temp": { "value": "120–180 (Tg dependent)", "unit": "°C", "status": "DOCUMENTED" }
+      },
+      "applicable_processes": ["Resin Transfer Infusion (RTI)", "Automated Fiber Placement (AFP)", "Autoclave curing", "Ultrasonic NDI"],
+      "notes": "Publicly documented that the A220 wing uses Resin Transfer Infusion (RTI) CFRP construction for reduced part count and weight. Laminate layup schedules are proprietary.",
+      "reference": "Public Airbus A220 manufacturing overview; Composite Materials Handbook (CMH-17)"
+    },
+    {
+      "material_id": "MAT-STEEL-155PH",
+      "name": "Corrosion-Resistant Steel — 15-5PH / 17-4PH / 300M Family",
+      "category": "Steel alloys",
+      "typical_aerospace_applications": ["High-load shear pins and spherical bearings", "Landing gear shock struts (typically 300M)", "Engine mount bolts and bushings"],
+      "properties": {
+        "density": { "value": "7,800–7,870", "unit": "kg/m³", "status": "DOCUMENTED" },
+        "youngs_modulus": { "value": "196–205", "unit": "GPa", "status": "DOCUMENTED" },
+        "poissons_ratio": { "value": "0.27–0.29", "unit": "—", "status": "DOCUMENTED" },
+        "yield_strength": { "value": "1,100–1,600 (heat treat dependent)", "unit": "MPa", "status": "DOCUMENTED" },
+        "ultimate_tensile_strength": { "value": "1,310–1,930 (300M high end)", "unit": "MPa", "status": "DOCUMENTED" }
+      },
+      "applicable_processes": ["Vacuum melting", "Forging", "Precision grinding", "Heat treatment & nitriding", "Magnetic particle inspection"],
+      "notes": "Used where bearing stresses, shear loads, or envelope constraints exceed aluminum or titanium volume limits.",
+      "reference": "MMPDS representative steel data"
+    },
+    {
+      "material_id": "MAT-INCONEL-718",
+      "name": "Nickel-Based Superalloy — Inconel 718 / 625 Class",
+      "category": "Nickel-based superalloys",
+      "typical_aerospace_applications": ["Exhaust thermal shields", "Fire barriers and fireproof seals", "Engine hot-section mount links and bolts", "Bleed air ducting"],
+      "properties": {
+        "density": { "value": "8,190", "unit": "kg/m³", "status": "DOCUMENTED" },
+        "youngs_modulus": { "value": "200–205", "unit": "GPa", "status": "DOCUMENTED" },
+        "poissons_ratio": { "value": "0.29", "unit": "—", "status": "DOCUMENTED" },
+        "yield_strength": { "value": "1,030–1,100 (aged)", "unit": "MPa", "status": "DOCUMENTED" },
+        "max_service_temp": { "value": "650–700", "unit": "°C", "status": "DOCUMENTED" }
+      },
+      "applicable_processes": ["Sheet forming", "Laser/plasma cutting", "Welding", "Precipitation hardening"],
+      "notes": "Retains strength and resists oxidation under sustained radiant heat from the engine core exhaust plume and during firewall certification events.",
+      "reference": "Special Metals / ASM superalloy datasheet ranges"
+    },
+    {
+      "material_id": "MAT-GFRP-HONEYCOMB",
+      "name": "Glass-Fiber / Aramid Honeycomb Sandwich",
+      "category": "Honeycomb sandwich materials",
+      "typical_aerospace_applications": ["Radome nose cone (RF transparent)", "Aerodynamic wing-body fairings", "Pylon secondary fairings and acoustic liners"],
+      "properties": {
+        "density": { "value": "180–450 (core-dependent sandwich)", "unit": "kg/m³", "status": "ESTIMATED" },
+        "max_service_temp": { "value": "100–150", "unit": "°C", "status": "DOCUMENTED" }
+      },
+      "applicable_processes": ["Autoclave sandwich bonding", "Vacuum bagging", "Edge potting and sealing"],
+      "notes": "High bending stiffness at minimal mass; non-metallic glass/quartz fiber ensures radio-frequency transparency for weather radar.",
+      "reference": "General aerospace composite sandwich references"
+    },
+    {
+      "material_id": "MAT-THERMAL-INSUL",
+      "name": "Ceramic / Metallic-Foil Thermal Insulation Blanket",
+      "category": "Thermal insulation materials",
+      "typical_aerospace_applications": ["Pylon heat shield backing", "Exhaust-facing fairing interiors", "Bleed duct fire zones"],
+      "properties": {
+        "density": { "value": "100–250", "unit": "kg/m³ (blanket assembly)", "status": "ESTIMATED" },
+        "max_service_temp": { "value": "600–1,000", "unit": "°C (core dependent)", "status": "DOCUMENTED" }
+      },
+      "applicable_processes": ["Foil stamping", "Seam welding", "Ceramic fiber encapsulation"],
+      "notes": "Limits conductive and radiative heat soak into adjacent wing fuel tank structures and pylon hydraulic/wiring runs.",
+      "reference": "General aerospace thermal protection system engineering"
+    },
+    {
+      "material_id": "MAT-ELASTOMER-FIRE",
+      "name": "Fire-Resistant Silicone / Fluorocarbon Elastomer Seal",
+      "category": "Engineering polymers",
+      "typical_aerospace_applications": ["Pylon-to-wing aerodynamic seals", "Engine firewall blade seals", "Fire seal depressors and cowling gaskets"],
+      "properties": {
+        "density": { "value": "1,150–1,800", "unit": "kg/m³", "status": "ESTIMATED" },
+        "max_service_temp": { "value": "200–260 (continuous) / fire-barrier rated", "unit": "°C", "status": "DOCUMENTED" }
+      },
+      "applicable_processes": ["Compression molding", "Extrusion", "Fabric reinforcement vulcanization"],
+      "notes": "Prevents flammable vapor ingress and flame propagation across designated engine fire zones while accommodating thermal expansion and wing deflection.",
+      "reference": "FAA AC 20-135 / general aerospace seal practice"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeroatlas.local/schemas/component-schema.json",
+  "title": "Aircraft Engineering Encyclopedia Component Record",
+  "description": "Standardized schema for every independent engineering component JSON record in the encyclopedia.",
+  "type": "object",
+  "required": [
+    "component_id",
+    "name",
+    "category",
+    "subcategory",
+    "component_type",
+    "aircraft_reference",
+    "hierarchy",
+    "engineering_description",
+    "constituent_parts",
+    "materials",
+    "engineering_properties",
+    "connections",
+    "manufacturing",
+    "educational_content",
+    "references",
+    "data_confidence",
+    "verification_status"
+  ],
+  "properties": {
+    "component_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]+$",
+      "description": "Unique engineering ID following [CAT]-[SUB]-[PART]-[SEQ] convention."
+    },
+    "name": { "type": "string" },
+    "short_name": { "type": "string" },
+    "ata_chapter": { "type": "string" },
+    "alternative_names": { "type": "array", "items": { "type": "string" } },
+    "category": { "type": "string" },
+    "subcategory": { "type": "string" },
+    "component_type": { "type": "string" },
+    "aircraft_location": { "type": "string" },
+    "verification_status": {
+      "type": "string",
+      "enum": ["VERIFIED", "DOCUMENTED", "EDUCATIONAL", "ESTIMATED", "UNKNOWN"]
+    },
+    "data_confidence": { "type": "string" },
+    "hierarchy": {
+      "type": "object",
+      "required": ["parent_id", "children", "depth"],
+      "properties": {
+        "parent_id": { "type": ["string", "null"] },
+        "children": { "type": "array", "items": { "type": "string" } },
+        "depth": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "engineering_description": {
+      "type": "object",
+      "required": ["purpose", "primary_functions"],
+      "properties": {
+        "purpose": { "type": "string" },
+        "primary_functions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "constituent_parts": { "type": "array" },
+    "materials": { "type": "array" },
+    "engineering_properties": { "type": "object" },
+    "connections": { "type": "array" },
+    "load_paths": { "type": "array" },
+    "manufacturing": { "type": "object" },
+    "educational_content": {
+      "type": "object",
+      "required": ["basic_explanation", "engineering_explanation", "advanced_explanation", "engineering_significance", "manufacturing_notes"]
+    },
+    "references": { "type": "array" }
+  }
+}

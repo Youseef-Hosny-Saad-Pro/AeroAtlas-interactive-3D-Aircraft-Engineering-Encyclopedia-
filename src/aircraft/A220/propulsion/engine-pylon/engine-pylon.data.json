@@ -1,0 +1,137 @@
+{
+  "component_id": "PROP-PYLON-L",
+  "name": "Left Engine Pylon Assembly",
+  "short_name": "Engine Pylon (LH)",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Engine Strut", "Powerplant Pylon", "Nacelle Pylon"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon",
+  "component_type": "Primary Structural Assembly",
+  "aircraft_location": "Left Wing, underwing station (inboard-mid wing box interface, mirrored on RH wing)",
+  "aircraft_reference": {
+    "manufacturer": "Airbus",
+    "aircraft": "A220",
+    "configuration": "Reference configuration based on AMM Figures 3 & 4"
+  },
+  "hierarchy": {
+    "parent_id": "PROP-ROOT",
+    "children": [
+      "PROP-PYLON-L-TBOX",
+      "PROP-PYLON-L-FCSB",
+      "PROP-PYLON-L-AEMF",
+      "PROP-PYLON-L-FFAS",
+      "PROP-PYLON-L-HEATSHIELD",
+      "PROP-PYLON-L-FIRESD",
+      "PROP-PYLON-L-SEAL",
+      "PROP-PYLON-L-SYSIF"
+    ],
+    "depth": 2
+  },
+  "engineering_description": {
+    "purpose": "Suspends the geared turbofan engine forward and below the wing box, transferring thrust, vertical weight, inertial, aerodynamic, and gyroscopic loads cleanly into the primary wing structure while routing aircraft systems and isolating engine fire zones.",
+    "primary_functions": [
+      "Transmit engine thrust, drag, vertical, and side loads to the wing box",
+      "Maintain structural stiffness and clearance between nacelle and wing",
+      "Provide fire-zone barrier and thermal shielding for wing fuel tanks",
+      "Route fuel, hydraulic, pneumatic bleed, and FADEC electrical interfaces",
+      "Support aerodynamic fairings and hinged fan cowls (via FCSB)"
+    ]
+  },
+  "constituent_parts": [
+    {
+      "id": "PROP-PYLON-L-TBOX",
+      "name": "Pylon Torque Box Structure",
+      "function": "Closed multi-cell primary load-bearing spine",
+      "material": { "designation": "Titanium alloy class (representative)", "type": "Metallic alloy", "status": "DOCUMENTED" },
+      "manufacturing_process": "CNC-machined bulkheads, formed skins, bolted/riveted box assembly",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "PROP-PYLON-L-FCSB",
+      "name": "Fan Cowling Support Beam (FCSB)",
+      "function": "Forward cantilevered beam supporting hinged nacelle fan cowls",
+      "material": { "designation": "Titanium / aluminum alloy class", "type": "Metallic alloy", "status": "UNKNOWN" },
+      "manufacturing_process": "Machined beam & sheet ribs",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "PROP-PYLON-L-AEMF",
+      "name": "Aft Engine Mount Fitting (AEMF)",
+      "function": "Rear core engine suspension point reacting thrust/torque",
+      "material": { "designation": "High-strength titanium / nickel-steel class", "type": "Metallic forging", "status": "UNKNOWN" },
+      "manufacturing_process": "Closed-die forging + 5-axis CNC machining",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "PROP-PYLON-L-HEATSHIELD",
+      "name": "Heat Shield Panel",
+      "function": "Radiant exhaust thermal protection for aft pylon and wing",
+      "material": { "designation": "Titanium / Inconel class", "type": "Heat-resistant alloy sheet", "status": "UNKNOWN" },
+      "manufacturing_process": "Sheet forming and ribbed reinforcement",
+      "status": "DOCUMENTED"
+    }
+  ],
+  "materials": [
+    { "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative class)", "type": "Titanium alloy", "rationale": "High temperature capability, high specific strength, and galvanic compatibility with CFRP wing structure.", "status": "DOCUMENTED" },
+    { "material_id": "MAT-INCONEL-718", "designation": "Inconel / stainless barrier class", "type": "Superalloy / Steel", "rationale": "Used in hot-section fire seals and exhaust shields (exact grades require OEM verification).", "status": "ESTIMATED" }
+  ],
+  "engineering_properties": {
+    "load_types": ["Thrust (Axial)", "Vertical Bending", "Side Shear", "Torsion", "Thermal Expansion", "Engine Gyroscopic Couples"],
+    "structural_role": "Fail-safe primary structure (CS-25 / FAR 25 Subpart C)",
+    "design_philosophy": "Multi-load-path fail-safe torque box with fuse-pin or breakaway mount provisions to protect wing fuel tanks during extreme crash loads.",
+    "critical_failure_modes": ["Lug bearing/shear-out", "Fatigue crack initiation at mount bores", "Panel shear buckling", "Thermal creep/oxidation"],
+    "dimensions_note": "Geometric scale is ESTIMATED for educational visualization. Exact Airbus A220 dimensions are proprietary.",
+    "mass_note": "UNKNOWN — requires OEM weight statement."
+  },
+  "connections": [
+    { "target_id": "WING-L-BOX", "target_name": "Left Wing Box Structure", "interface_type": "Bolted lug", "description": "Attaches via upper wing attach fittings (R1, R3, R4) and aft link points (R7/R8).", "load_transfer": ["Thrust", "Vertical", "Torsion"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-ENG-L-CORE", "target_name": "Left Engine Core & Exhaust", "interface_type": "Pin joint", "description": "Suspended from FEMB (forward) and AEMF (aft).", "load_transfer": ["Thrust", "Vertical", "Side", "Torque"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-ENG-L-NAC", "target_name": "Left Engine Nacelle", "interface_type": "Hinge / actuator", "description": "Fan cowls hinge directly off the FCSB forward rails.", "load_transfer": ["Aerodynamic"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [
+    { "from_id": "PROP-PYLON-L-FEMB", "to_id": "PROP-PYLON-L-FIT-R1", "load_type": "Vertical", "description": "Forward engine vertical and side loads travel through the torque box side skins and spars up to R1.", "status": "EDUCATIONAL", "points": [[-5.6, -1.02, 2.6], [-5.6, -0.52, 1.8], [-5.6, -0.22, 1.25]] },
+    { "from_id": "PROP-PYLON-L-AEMF", "to_id": "PROP-PYLON-L-FIT-R34", "load_type": "Thrust", "description": "Aft mount torque and thrust shear transfer upward through AEMB and side skins into wing fittings R3, R4, and R7/R8.", "status": "EDUCATIONAL", "points": [[-5.6, -1.42, 0.41], [-5.6, -0.82, 0.41], [-5.6, -0.18, 0.35]] }
+  ],
+  "manufacturing": {
+    "processes": ["5-axis CNC machining", "Closed-die forging", "Sheet forming", "Precision drilling & reaming"],
+    "joining_methods": ["Interference-fit titanium lockbolts", "Close-tolerance shear pins with spherical bearings", "Wet-sealed riveted skins"],
+    "quality_inspection": ["Ultrasonic NDI", "Fluorescent penetrant inspection (FPI)", "Bore concentricity CMM verification"],
+    "notes": "Because pylon mounts carry full engine loads across tight thermal envelopes, bores are typically bushed and reamed in dedicated assembly jigs."
+  },
+  "educational_content": {
+    "basic_explanation": "The engine pylon is the heavy-duty structural bridge that hangs the jet engine cleanly beneath and slightly ahead of the wing. It holds the engine firmly in place during takeoff, turbulence, and hard landings while keeping the hot engine exhaust away from the fuel stored inside the wing.",
+    "engineering_explanation": "As illustrated in A220 ATA 54-50 Figure 3, the pylon is NOT a solid beam. It combines a hollow closed-section torque box for torsional and bending stiffness, forged engine mount bulkheads (FEMB and AEMB), a cantilevered fan cowling support beam (FCSB), thermally shielded aft structures, and dedicated elastomeric fire seals separating flammable engine zones from the wing.",
+    "advanced_explanation": "An underwing pylon experiences eccentric thrust loading: the thrust line acts at distance e below the wing box shear center, producing a sustained nose-up pitching moment M_pitch = T × e combined with vertical inertia shear V_z, lateral yaw/crosswind shear V_y, and torque T_x from asymmetric blade loads. Designing the box as a thin-walled closed cell maximizes polar moment / Bredt-Batho torsional efficiency while maintaining redundant fail-safe load paths so fracture of any single attach lug or skin panel remains arrestable between inspection intervals.",
+    "engineering_significance": "Under CS-25.571 and engine-mount certification rules, the pylon must also act as a controlled structural breakaway zone during severe ground-impact events (e.g., gear collapse) so the wing fuel tank stays intact.",
+    "key_equations": [
+      { "label": "Bredt-Batho Shear Flow", "expression": "q = T / (2 · A_m)", "explanation": "Closed torque-box shear flow q is inversely proportional to twice the enclosed cross-sectional area A_m." },
+      { "label": "Thrust Pitch Moment", "expression": "M_y = T · z_arm", "explanation": "Engine thrust T acting below the wing attach plane generates a pitching moment reacted as a push-pull couple between R1 and R3/R4." }
+    ],
+    "manufacturing_notes": "Close-tolerance jigging guarantees interchangeability of powerplant quick-engine-change (QEC) kits across fleet aircraft."
+  },
+  "drawings": [
+    {
+      "title": "A220 ATA 54-50 — Figure 3: Pylon Overview",
+      "figure_code": "CS1_CS3_5440_001",
+      "asset_path": "/assets/aistudio/image_a2762268.png",
+      "caption": "External structural breakdown showing FCSB, FEMB, Forward Fairing Attach Structure, Torque Box Side Skin, Fire Seal Depressor, AEMF, Wing Attach Fittings, Pylon-to-Wing Seal, and Heat Shield Panel.",
+      "highlight_note": "Provided user reference illustration for component naming and relative layout."
+    },
+    {
+      "title": "A220 ATA 54-50 — Figure 4: Pylon Torque Box",
+      "figure_code": "ATA 54-50 Fig. 4",
+      "asset_path": "/assets/aistudio/image_8c3994ae.png",
+      "caption": "Torque box cutaway (left side skin removed) identifying FEMB, Frames 1–3, Mid Bulkhead Fitting, Upper/Lower Spar Webs, Upper Spar Chord, AEMB, AEMF, Aft Bulkhead, and Fittings R1, R2, R3/R4, and R7/R8.",
+      "highlight_note": "Use the 'Left Side Skin' toggle in the bottom dock to replicate this exact cutaway view in 3D."
+    }
+  ],
+  "references": [
+    { "id": "REF-FIG3", "title": "A220 54-50 Pylons — Figure 3: Pylon", "source": "User-supplied technical illustration (CS1_CS3_5440_001)", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_a2762268.png" },
+    { "id": "REF-FIG4", "title": "A220 54-50 Pylons — Figure 4: Pylon Torque Box", "source": "User-supplied technical illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" },
+    { "id": "REF-MEGSON", "title": "Aircraft Structures for Engineering Students", "source": "T.H.G. Megson (closed-cell torsion & wing-pylon loads)", "type": "Textbook" }
+  ],
+  "related_systems": ["ATA 28 Fuel", "ATA 29 Hydraulics", "ATA 36 Pneumatic Bleed", "ATA 24 Electrical", "ATA 73 Engine Control (FADEC)"],
+  "data_confidence": "Structural taxonomy DOCUMENTED from Figures 3 & 4; geometry scaled ESTIMATED; exact alloys/dimensions UNKNOWN.",
+  "verification_status": "DOCUMENTED",
+  "verification_notes": "Names and relative positions follow the provided A220 ATA 54-50 illustrations. Proprietary structural sizing and certified alloy tempers are intentionally left unverified."
+}

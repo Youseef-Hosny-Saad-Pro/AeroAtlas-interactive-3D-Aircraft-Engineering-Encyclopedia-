@@ -1,0 +1,37 @@
+{
+  "component_id": "PROP-ENG-L-NAC",
+  "name": "Engine Nacelle & Fan Cowling",
+  "short_name": "Engine Nacelle",
+  "ata_chapter": "ATA 71 / 54",
+  "alternative_names": ["Inlet Cowl", "Fan Cowl Doors", "Thrust Reverser Outer Barrel"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Nacelle",
+  "component_type": "Aerodynamic Cowling Shell",
+  "aircraft_location": "Surrounding engine fan and bypass duct, suspended from FCSB",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "Translucent Reference Mode" },
+  "hierarchy": { "parent_id": "PROP-ROOT", "children": [], "depth": 2 },
+  "engineering_description": {
+    "purpose": "Smooths intake airflow entering the geared turbofan, houses acoustic noise liners and thrust reverser cascades, and protects engine accessories from debris and weather.",
+    "primary_functions": ["Recover uniform subsonic inlet pressure", "Suppress fan noise via acoustic honeycomb liners", "Hinge open from pylon FCSB for rapid maintenance"]
+  },
+  "constituent_parts": [
+    { "id": "NAC-LIP", "name": "Inlet Leading-Edge Lip", "function": "Anti-ice & bird-strike tolerant intake rim", "material": { "designation": "Aluminum alloy class", "type": "Metallic alloy", "status": "DOCUMENTED" }, "manufacturing_process": "Spin forming", "status": "DOCUMENTED" },
+    { "id": "NAC-COWL", "name": "Composite Fan Cowl Doors", "function": "Aerodynamic bypass enclosure", "material": { "designation": "CFRP / Honeycomb sandwich", "type": "Composite", "status": "DOCUMENTED" }, "manufacturing_process": "Autoclave bonding", "status": "DOCUMENTED" }
+  ],
+  "materials": [{ "material_id": "MAT-CFRP-EPOXY", "designation": "CFRP acoustic honeycomb sandwich", "type": "Carbon-fiber composite", "rationale": "Lightweight, rigid curved aerodynamic doors.", "status": "DOCUMENTED" }],
+  "engineering_properties": { "load_types": ["Aerodynamic Suction", "Acoustic Pressure", "Reverse Thrust Loads", "Fan Blade-Out Containment (inner case)"], "structural_role": "Secondary aerodynamic cowling", "dimensions_note": "ESTIMATED ~2.4m outer diameter for visual proportion.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "PROP-PYLON-L-FCSB", "target_name": "Fan Cowling Support Beam (FCSB)", "interface_type": "Hinge / actuator", "description": "Fan cowl hinges bolt directly along FCSB side rails.", "load_transfer": ["Aerodynamic"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Spin forming (inlet lip)", "Composite honeycomb layup"], "joining_methods": ["Gooseneck cowl hinges & tension latches"], "notes": "Made translucent in Glass Mode so the pylon FCSB and fan blades remain clear." },
+  "educational_content": {
+    "basic_explanation": "The nacelle is the sleek outer barrel wrapping around the jet engine. Its front silver lip guides air smoothly into the spinning fan blades.",
+    "engineering_explanation": "Modern high-bypass nacelles carefully balance external transonic drag, thick low-speed crosswind intake lips, acoustic attenuation, and thrust-reverser packaging.",
+    "advanced_explanation": "Inlet lip thickness and highlight-to-throat ratio control flow separation during steep crosswind takeoff and engine-out windmilling drag.",
+    "engineering_significance": "Provides the mating surface to the pylon's Fire Seal Depressor and FCSB.",
+    "manufacturing_notes": "Acoustic inner barrels use perforated face sheets over honeycomb cells tuned as Helmholtz resonators."
+  },
+  "references": [{ "id": "REF-FIG3", "title": "A220 Figure 3: Pylon", "source": "User-supplied illustration (inset shows pylon atop nacelle)", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_a2762268.png" }],
+  "related_systems": ["FCSB", "Engine Core", "Fire Seal Depressor"],
+  "data_confidence": "DOCUMENTED topology; ESTIMATED dimensions.",
+  "verification_status": "DOCUMENTED"
+}

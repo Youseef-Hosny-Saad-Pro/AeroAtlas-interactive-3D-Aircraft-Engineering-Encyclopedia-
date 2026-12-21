@@ -1,0 +1,964 @@
+# MASTER PROJECT PROMPT
+# Interactive 3D Commercial Aircraft Engineering Encyclopedia
+## A Modular, Multi-Hundred-Component Engineering Digital Twin Built with Three.js
+
+---
+
+## 1. PROJECT VISION
+
+Act as a multidisciplinary team consisting of:
+
+- Senior Commercial Aircraft Structural Engineer.
+- Aircraft Systems Engineer.
+- Aerospace Manufacturing Engineer.
+- Three.js / WebGL Technical Architect.
+- Engineering Database Architect.
+- Technical Documentation Specialist.
+- Interactive Educational Software Designer.
+
+Your mission is to architect and develop an advanced, interactive, encyclopedic 3D engineering reference for commercial aircraft.
+
+This project is NOT intended to be a simple aircraft visualization, a flight simulator, or a conventional 3D model viewer.
+
+It must function as a comprehensive digital engineering encyclopedia in which an entire commercial aircraft is assembled from hundreds, potentially thousands, of individually modeled engineering components.
+
+Every major aircraft assembly, subassembly, structural member, mechanical fitting, system component, and relevant detail must be independently identifiable, selectable, visualizable, and documented.
+
+The primary objective is to enable an aerospace engineering student to understand:
+
+1. How a commercial aircraft is constructed.
+2. How its major assemblies are organized.
+3. How every assembly is composed of smaller structural members.
+4. How individual components are manufactured.
+5. What materials are used and why.
+6. How components connect to each other.
+7. What structural, mechanical, or operational functions they perform.
+8. How the different aircraft systems interact.
+
+The result should resemble an interactive digital engineering textbook combined with a professional aircraft digital twin.
+
+---
+
+## 2. FUNDAMENTAL ARCHITECTURAL PRINCIPLE
+
+### Every Engineering Component Must Have Two Independent Files
+
+The entire aircraft must be developed using a strict modular architecture.
+
+Each independently identifiable engineering component must be represented by two corresponding files:
+
+**FILE A — 3D GEOMETRY MODULE**
+
+A dedicated Three.js JavaScript module responsible for the complete 3D representation of that component.
+
+It must contain or construct:
+
+- Component geometry.
+- Individual subcomponent geometry.
+- Structural details.
+- Connection points.
+- Mounting interfaces.
+- Fasteners and fittings where appropriate.
+- Material assignments.
+- Local coordinate systems.
+- Component positioning and orientation.
+- Internal structural details when applicable.
+
+**FILE B — ENGINEERING DATABASE RECORD**
+
+A corresponding structured JSON file containing the engineering documentation associated with the component.
+
+It must contain:
+
+- Official component name.
+- Engineering identification code.
+- Alternative technical names.
+- Parent assembly.
+- Aircraft location.
+- Component classification.
+- Complete list of constituent parts.
+- Function of each constituent part.
+- Material specifications.
+- Manufacturing processes.
+- Joining methods.
+- Structural connections.
+- Load-carrying functions.
+- Engineering characteristics.
+- Technical references.
+- Educational explanations.
+
+The relationship between both files must be established through a unique component ID.
+
+Example:
+
+```text
+aircraft/
+│
+├── assemblies/
+│   └── propulsion/
+│       └── engine-pylon/
+│           │
+│           ├── engine-pylon.geometry.js
+│           │
+│           └── engine-pylon.data.json
+```
+
+The geometry module and engineering database record must always refer to the same unique component ID.
+
+Do not combine the geometry and engineering documentation into one enormous JavaScript file.
+
+Do not create one monolithic aircraft model.
+
+The system must be assembled dynamically from independent modules.
+
+---
+
+## 3. AIRCRAFT ENGINEERING HIERARCHY
+
+Create a comprehensive hierarchical classification system.
+
+The navigation structure must follow the actual engineering organization of a commercial aircraft.
+
+### LEVEL 1 — COMPLETE AIRCRAFT
+
+The entire aircraft must be displayed as a complete 3D assembly.
+
+### LEVEL 2 — PRIMARY AIRCRAFT ASSEMBLIES
+
+Organize the aircraft into the following major categories:
+
+1. Fuselage Assembly.
+2. Wing Assembly.
+3. Empennage Assembly.
+4. Propulsion Assembly.
+5. Landing Gear Assembly.
+6. Flight Control Systems.
+7. Hydraulic Systems.
+8. Electrical Systems.
+9. Fuel Systems.
+10. Pneumatic and Bleed Air Systems.
+11. Environmental Control Systems.
+12. Avionics and Navigation Systems.
+13. Flight Deck and Cockpit.
+14. Cabin and Interior Systems.
+15. Doors, Hatches and Emergency Systems.
+16. Secondary Structures and Equipment Installations.
+
+### LEVEL 3 — SUBASSEMBLIES
+
+Each primary assembly must contain multiple engineering subassemblies.
+
+For example:
+
+WING ASSEMBLY:
+
+- Wing Box.
+- Front Spar.
+- Rear Spar.
+- Intermediate Spars where applicable.
+- Wing Ribs.
+- Upper Wing Skin.
+- Lower Wing Skin.
+- Longitudinal Stringers.
+- Wing Root Structure.
+- Wing Tip Structure.
+- Leading Edge.
+- Trailing Edge.
+- Flap System.
+- Slat System.
+- Spoiler System.
+- Aileron System.
+- Fuel Tank Structure.
+- Wing-to-Fuselage Attachment.
+- Engine Pylon Attachment.
+
+### LEVEL 4 — INDIVIDUAL ENGINEERING MEMBERS
+
+Each subassembly must be decomposed into its actual constituent members.
+
+For example:
+
+WING BOX:
+
+- Front Spar Web.
+- Front Spar Caps.
+- Rear Spar Web.
+- Rear Spar Caps.
+- Wing Ribs.
+- Upper Skin Panels.
+- Lower Skin Panels.
+- Stringers.
+- Shear Ties.
+- Clips.
+- Brackets.
+- Reinforcement Plates.
+- Fasteners.
+- Structural Joints.
+
+### LEVEL 5 — DETAILED COMPONENTS
+
+Where engineering relevance requires it, allow further decomposition into:
+
+- Individual fittings.
+- Attachment lugs.
+- Bolts.
+- Rivets.
+- Bushings.
+- Brackets.
+- Reinforcement elements.
+- Machined details.
+- Composite laminate sections.
+- Local structural reinforcements.
+
+The navigation system must support unlimited hierarchical depth.
+
+The actual decomposition must reflect the selected aircraft configuration and available engineering references rather than assuming that every aircraft uses identical construction.
+
+---
+
+## 4. REFERENCE ENGINEERING EXAMPLE: ENGINE PYLON
+
+Use the attached engineering illustration of the Airbus A220 engine pylon as the initial architectural demonstration.
+
+The illustration identifies several important elements:
+
+- Pylon Torque Box Structure.
+- Forward Fairing Attach Structure.
+- Wing Attach Fittings.
+- Pylon-to-Wing Seal.
+- Torque Box Side Skin.
+- Heat Shield Panel.
+- Forward Engine Mount Bulkhead (FEMB).
+- Fan Cowling Support Beam (FCSB).
+- Aft Engine Mount Fitting (AEMF).
+- Fire Seal Depressor.
+
+The system must use this illustration as the initial structural classification reference.
+
+IMPORTANT:
+
+Do not treat the entire pylon as a single solid object.
+
+Model it as a complex engineering assembly containing its individual structural and mechanical members.
+
+For example:
+
+```text
+ENGINE PYLON
+│
+├── Primary Structural Assembly
+│   │
+│   ├── Torque Box Structure
+│   │   ├── Structural Side Skins
+│   │   ├── Internal Frames
+│   │   ├── Reinforcement Elements
+│   │   ├── Structural Attachments
+│   │   └── Fasteners
+│   │
+│   ├── Forward Engine Mount Bulkhead
+│   │
+│   ├── Engine Mount Attachments
+│   │   ├── Aft Engine Mount Fitting
+│   │   └── Wing Attach Fittings
+│   │
+│   └── Fan Cowling Support Beam
+│
+├── Secondary Structures
+│   ├── Forward Fairing Attach Structure
+│   ├── Heat Shield Panel
+│   ├── Fire Seal Depressor
+│   └── Pylon-to-Wing Seal
+│
+└── Installed Systems and Interfaces
+    ├── Fuel Interfaces
+    ├── Electrical Interfaces
+    ├── Hydraulic Interfaces
+    ├── Pneumatic Interfaces
+    └── Engine Control Interfaces
+```
+
+This is an illustrative starting hierarchy, not a claim that every listed element is a constituent of the same torque-box subassembly.
+
+Each actual engineering member must have its own geometry module and JSON documentation file.
+
+The complete pylon must be assembled automatically from its individual components.
+
+---
+
+## 5. ENGINEERING DATABASE ARCHITECTURE
+
+Develop a consistent JSON schema for every engineering component.
+
+Each JSON file must follow a common structure.
+
+Example:
+
+```json
+{
+  "component_id": "PROP-PYLON-001",
+  "name": "Engine Pylon Torque Box",
+  "category": "Propulsion",
+  "subcategory": "Engine Pylon",
+  "component_type": "Primary Structural Assembly",
+
+  "aircraft_reference": {
+    "manufacturer": "Airbus",
+    "aircraft": "A220",
+    "configuration": "Reference configuration"
+  },
+
+  "hierarchy": {
+    "parent_id": "PROP-PYLON",
+    "children": [
+      "PROP-PYLON-SPAR-001",
+      "PROP-PYLON-SKIN-001",
+      "PROP-PYLON-FRAME-001"
+    ]
+  },
+
+  "engineering_description": {
+    "purpose": "Structural support and load transfer between the wing and engine mounting structure.",
+    "primary_functions": [
+      "Transmit structural loads",
+      "Provide structural stiffness",
+      "Support engine attachment interfaces"
+    ]
+  },
+
+  "constituent_parts": [
+    {
+      "id": "PROP-PYLON-SPAR-001",
+      "name": "Structural Spar",
+      "function": "Structural load transfer",
+      "material": {
+        "designation": "To be verified",
+        "type": "Metallic or composite, according to the actual design"
+      },
+      "manufacturing_process": "To be verified"
+    }
+  ],
+
+  "engineering_properties": {
+    "load_types": [
+      "Axial",
+      "Shear",
+      "Bending",
+      "Torsion"
+    ],
+    "structural_role": "Primary load-bearing structure"
+  },
+
+  "connections": [],
+
+  "manufacturing": {
+    "processes": [],
+    "joining_methods": []
+  },
+
+  "educational_content": {
+    "basic_explanation": "",
+    "advanced_explanation": "",
+    "engineering_significance": "",
+    "manufacturing_notes": ""
+  },
+
+  "references": [],
+  "data_confidence": "Partially documented",
+  "verification_status": "Requires engineering reference verification"
+}
+```
+
+All component records must use consistent naming conventions, IDs, units, and field definitions.
+
+Missing engineering information must be explicitly marked as unknown or requiring verification.
+
+NEVER invent exact dimensions, material grades, manufacturing specifications, or load limits and present them as actual aircraft data.
+
+Clearly distinguish:
+
+- Verified manufacturer information.
+- Published engineering references.
+- Engineering estimates.
+- Illustrative educational models.
+- Unknown information.
+
+---
+
+## 6. THREE.JS GEOMETRY DEVELOPMENT STANDARD
+
+Every geometry module must be independently loadable.
+
+Each component should expose a standardized interface.
+
+Example:
+
+```javascript
+export function createComponent(THREE, options = {}) {
+
+    const group = new THREE.Group();
+
+    group.name = "Engine Pylon Torque Box";
+
+    // Create individual structural members.
+    // Assign engineering materials.
+    // Add component identification metadata.
+    // Define local coordinate system.
+
+    return group;
+}
+```
+
+Requirements:
+
+1. Use modular ES6 JavaScript.
+2. Use Three.js Groups to organize component assemblies.
+3. Give every 3D object a unique engineering ID.
+4. Preserve parent-child relationships.
+5. Support independent visibility controls.
+6. Support component isolation.
+7. Support transparency.
+8. Support wireframe rendering.
+9. Support highlighting and selection.
+10. Support exploded-view positioning.
+11. Support measurement and inspection tools.
+12. Support engineering annotations.
+13. Support accurate component positioning and orientation.
+
+Avoid creating a single oversized geometry when the component consists of multiple distinguishable engineering parts.
+
+The geometry must represent the actual construction concept, not merely its external silhouette.
+
+---
+
+## 7. COMPLETE AIRCRAFT VISUALIZATION
+
+### The Transparent Glass Aircraft Concept
+
+The default presentation must show the complete aircraft as a sophisticated transparent engineering visualization.
+
+The aircraft must look like a transparent glass or translucent engineering model.
+
+Requirements:
+
+- Transparent fuselage.
+- Transparent wing surfaces.
+- Transparent tail surfaces.
+- Visible internal structures.
+- Visible structural frames and ribs.
+- Visible spars and stringers.
+- Visible engine installations.
+- Visible landing gear.
+- Visible internal systems.
+- Accurate relative positions and orientations.
+
+Use physically convincing transparent materials and carefully controlled lighting.
+
+The complete aircraft must be assembled from the same component modules used throughout the encyclopedia.
+
+Do not create a separate simplified aircraft model that is disconnected from the component database.
+
+### Visualization Modes
+
+Provide the following rendering modes:
+
+1. Complete Aircraft — Glass Mode.
+2. External Aircraft — Solid Mode.
+3. Internal Structure Mode.
+4. Engineering Wireframe Mode.
+5. Selected Component Highlight Mode.
+6. Exploded Assembly Mode.
+7. Isolated Component Mode.
+8. X-Ray Inspection Mode.
+9. Assembly-by-Assembly Mode.
+
+Allow the user to switch between these modes without reloading the entire application.
+
+---
+
+## 8. INTERACTIVE ENCYCLOPEDIA INTERFACE
+
+Design a professional engineering interface inspired by modern CAD applications and advanced technical reference systems.
+
+### LEFT PANEL — ENGINEERING NAVIGATION TREE
+
+Provide a hierarchical navigation panel.
+
+Example:
+
+```text
+AIRCRAFT
+│
+├── Fuselage
+│   ├── Forward Fuselage
+│   ├── Center Fuselage
+│   ├── Aft Fuselage
+│   └── Pressure Bulkheads
+│
+├── Wings
+│   ├── Left Wing
+│   │   ├── Wing Box
+│   │   ├── Spars
+│   │   ├── Ribs
+│   │   ├── Skins
+│   │   └── Control Surfaces
+│   │
+│   └── Right Wing
+│
+├── Empennage
+│
+├── Propulsion
+│   ├── Engine
+│   ├── Engine Pylon
+│   ├── Engine Mounts
+│   └── Nacelle
+│
+├── Landing Gear
+│
+└── Aircraft Systems
+```
+
+Every category must be expandable and collapsible.
+
+Selecting an item must automatically:
+
+1. Locate its corresponding geometry module.
+2. Load the component if it is not already loaded.
+3. Highlight the selected component.
+4. Focus the camera on it.
+5. Display its engineering information.
+6. Provide access to its subcomponents.
+
+### CENTER PANEL — 3D ENGINEERING VIEWPORT
+
+The central area must contain the interactive Three.js aircraft model.
+
+Provide:
+
+- Orbit controls.
+- Zoom.
+- Pan.
+- Camera presets.
+- Selection by clicking geometry.
+- Component highlighting.
+- Section clipping.
+- Transparency controls.
+- Exploded views.
+- Measurement tools.
+- Reset camera.
+- Focus selected component.
+
+### RIGHT PANEL — ENGINEERING INFORMATION
+
+When a component is selected, show its corresponding database record.
+
+Organize the information into expandable tabs:
+
+1. Overview.
+2. Engineering Function.
+3. Constituent Parts.
+4. Materials.
+5. Manufacturing.
+6. Structural Design.
+7. Load Paths.
+8. Connections and Interfaces.
+9. Engineering Drawings.
+10. References.
+11. Related Components.
+
+The information must be appropriate to the selected engineering member.
+
+For example, selecting a pylon torque box must show its structural construction, load-transfer role, constituent parts, materials, connections, and relevant manufacturing information.
+
+Selecting one of its internal fittings must show the fitting's own individual engineering documentation.
+
+---
+
+## 9. INTELLIGENT COMPONENT SELECTION
+
+The system must support two-way navigation.
+
+### Navigation Method A — Tree to 3D
+
+Selecting a component from the navigation tree must highlight its geometry in the aircraft model.
+
+### Navigation Method B — 3D to Tree
+
+Clicking a visible component in the 3D model must:
+
+- Identify the component ID.
+- Find its corresponding database record.
+- Automatically expand its parent categories.
+- Highlight the corresponding tree entry.
+- Display its technical documentation.
+
+The two navigation systems must remain synchronized.
+
+---
+
+## 10. COMPONENT RELATIONSHIP AND ENGINEERING CONTEXT
+
+The encyclopedia must explain how a selected component relates to surrounding components.
+
+When selecting an individual member, provide:
+
+- Parent assembly.
+- Child components.
+- Connected components.
+- Adjacent structural members.
+- Mechanical interfaces.
+- Related aircraft systems.
+
+Introduce an interactive relationship visualization.
+
+For example, selecting an engine mount fitting should allow the user to visualize its connection with the pylon structure and the engine mounting interface.
+
+Where possible, provide engineering load-path visualization showing how forces are transferred between connected structural members.
+
+Distinguish verified load paths from conceptual educational representations.
+
+---
+
+## 11. PROJECT DIRECTORY ARCHITECTURE
+
+Create a scalable folder structure capable of supporting hundreds or thousands of components.
+
+Recommended architecture:
+
+```text
+AircraftEngineeringEncyclopedia/
+│
+├── index.html
+│
+├── src/
+│   │
+│   ├── core/
+│   │   ├── AircraftEngine.js
+│   │   ├── ComponentLoader.js
+│   │   ├── GeometryManager.js
+│   │   ├── DatabaseManager.js
+│   │   ├── SelectionManager.js
+│   │   ├── VisibilityManager.js
+│   │   ├── CameraManager.js
+│   │   └── RelationshipManager.js
+│   │
+│   ├── aircraft/
+│   │   │
+│   │   └── A220/
+│   │       │
+│   │       ├── aircraft.manifest.json
+│   │       │
+│   │       ├── fuselage/
+│   │       ├── wings/
+│   │       ├── empennage/
+│   │       ├── propulsion/
+│   │       │   │
+│   │       │   └── engine-pylon/
+│   │       │       │
+│   │       │       ├── engine-pylon.geometry.js
+│   │       │       ├── engine-pylon.data.json
+│   │       │       │
+│   │       │       ├── torque-box/
+│   │       │       │   ├── torque-box.geometry.js
+│   │       │       │   ├── torque-box.data.json
+│   │       │       │   │
+│   │       │       │   ├── spars/
+│   │       │       │   ├── ribs/
+│   │       │       │   ├── skins/
+│   │       │       │   └── fittings/
+│   │       │       │
+│   │       │       ├── engine-mounts/
+│   │       │       ├── heat-shields/
+│   │       │       └── fairings/
+│   │       │
+│   │       ├── landing-gear/
+│   │       └── systems/
+│   │
+│   ├── ui/
+│   │   ├── NavigationTree.js
+│   │   ├── EngineeringPanel.js
+│   │   ├── ComponentInspector.js
+│   │   ├── SearchPanel.js
+│   │   └── VisualizationToolbar.js
+│   │
+│   └── styles/
+│
+├── database/
+│   ├── component-schema.json
+│   ├── material-database.json
+│   ├── manufacturing-processes.json
+│   ├── engineering-classification.json
+│   └── aircraft-index.json
+│
+├── assets/
+│   ├── textures/
+│   ├── materials/
+│   ├── drawings/
+│   └── reference-images/
+│
+├── documentation/
+│   ├── engineering-standards/
+│   ├── system-architecture/
+│   └── data-sources/
+│
+└── tests/
+    ├── geometry-validation/
+    ├── database-validation/
+    └── integration/
+```
+
+The architecture must permit the addition of new aircraft without redesigning the core application.
+
+---
+
+## 12. SEARCH AND DISCOVERY
+
+Create a global engineering search engine.
+
+Users must be able to search by:
+
+- Component name.
+- Component ID.
+- Engineering category.
+- Material.
+- Manufacturing process.
+- Structural function.
+- Aircraft system.
+- Assembly.
+- Engineering terminology.
+
+Search results must link directly to the component geometry and engineering database record.
+
+---
+
+## 13. ENGINEERING MATERIALS DATABASE
+
+Create a reusable material database.
+
+Include material categories such as:
+
+- Aluminium alloys.
+- Titanium alloys.
+- Steel alloys.
+- Nickel-based superalloys.
+- Carbon-fiber-reinforced polymers.
+- Glass-fiber composites.
+- Honeycomb sandwich materials.
+- Engineering polymers.
+- Thermal insulation materials.
+
+Where reliable data is available, include:
+
+- Density.
+- Young's modulus.
+- Poisson's ratio.
+- Yield strength.
+- Ultimate tensile strength.
+- Shear modulus.
+- Thermal properties.
+- Applicable manufacturing processes.
+
+Material values must include units and references.
+
+Do not assign a specific material to an aircraft component without supporting documentation.
+
+---
+
+## 14. ENGINEERING EDUCATION FEATURES
+
+The application must function as an educational textbook.
+
+Each selected component should provide three levels of explanation:
+
+**LEVEL 1 — BASIC**
+
+Explain what the component is and what it does in simple engineering language.
+
+**LEVEL 2 — ENGINEERING**
+
+Explain its construction, materials, connections, structural function, and interaction with surrounding components.
+
+**LEVEL 3 — ADVANCED**
+
+Explain relevant engineering concepts, including:
+
+- Structural mechanics.
+- Stress distribution.
+- Load transfer.
+- Bending.
+- Torsion.
+- Shear flow.
+- Buckling.
+- Fatigue.
+- Damage tolerance.
+- Manufacturing constraints.
+- Structural optimization.
+
+Where appropriate, include simplified equations, diagrams, and engineering examples.
+
+---
+
+## 15. PERFORMANCE AND SCALABILITY
+
+The application must be designed for large assemblies.
+
+Requirements:
+
+- Lazy loading of component modules.
+- Dynamic loading of database records.
+- Efficient Three.js scene management.
+- Hierarchical visibility control.
+- Geometry caching.
+- Level of Detail (LOD).
+- Instanced rendering for repetitive details where appropriate.
+- Efficient material management.
+- Memory management and unloading of unnecessary components.
+
+Loading one component must not require loading every detailed component in the aircraft.
+
+The application must remain responsive even when the complete aircraft contains thousands of individual objects.
+
+---
+
+## 16. DATA INTEGRITY AND ENGINEERING ACCURACY
+
+This is a critical requirement.
+
+The encyclopedia must never confuse visually plausible geometry with verified aircraft engineering data.
+
+Every component must have a documented information status.
+
+Use the following classifications:
+
+- VERIFIED: Supported by authoritative aircraft documentation.
+- DOCUMENTED: Supported by reliable engineering references.
+- EDUCATIONAL: Simplified representation for teaching purposes.
+- ESTIMATED: Engineering approximation, clearly identified.
+- UNKNOWN: Information not currently available.
+
+Preserve references and source information for every important engineering claim.
+
+Do not invent proprietary manufacturer dimensions or specifications.
+
+Use the attached A220 pylon illustration as an initial reference for classification and visualization, not as a complete manufacturing drawing.
+
+---
+
+## 17. DEVELOPMENT STRATEGY
+
+Do not attempt to generate hundreds of components in one development step.
+
+Develop the application incrementally using the following phases.
+
+### PHASE 1 — CORE ARCHITECTURE
+
+Build:
+
+- Application framework.
+- Three.js viewer.
+- Component loader.
+- JSON database loader.
+- Component identification system.
+- Navigation tree.
+- Engineering information panel.
+- Transparent aircraft visualization framework.
+
+### PHASE 2 — FIRST COMPLETE ENGINEERING ASSEMBLY
+
+Develop the Engine Pylon as the first fully documented assembly.
+
+Create:
+
+- Main pylon geometry.
+- Torque box.
+- Structural skins.
+- Frames.
+- Spars and reinforcement members.
+- Engine mounting structures.
+- Wing attachment fittings.
+- Secondary structures.
+- Relevant interfaces.
+
+Every independently identifiable component must have its own geometry and JSON files.
+
+### PHASE 3 — HIERARCHICAL COMPONENT NAVIGATION
+
+Implement complete synchronization between the 3D viewer, navigation tree, and engineering database.
+
+### PHASE 4 — ADDITIONAL AIRCRAFT ASSEMBLIES
+
+Expand the encyclopedia progressively:
+
+- Wing.
+- Fuselage.
+- Empennage.
+- Landing Gear.
+- Engine.
+- Aircraft Systems.
+
+### PHASE 5 — ADVANCED ENGINEERING FEATURES
+
+Implement:
+
+- Exploded views.
+- Structural load paths.
+- Material inspection.
+- Engineering measurements.
+- Assembly relationships.
+- Advanced educational explanations.
+
+### PHASE 6 — FULL AIRCRAFT INTEGRATION
+
+Assemble all validated component modules into the complete aircraft.
+
+Ensure consistent positioning, orientation, hierarchy, and database relationships.
+
+---
+
+## 18. REQUIRED FIRST DELIVERABLES
+
+Before generating large quantities of geometry, deliver the following:
+
+1. Complete system architecture.
+2. Full project folder structure.
+3. Engineering component hierarchy.
+4. Standard geometry module interface.
+5. Standard JSON engineering database schema.
+6. Component ID and naming convention.
+7. Aircraft assembly manifest specification.
+8. Component relationship model.
+9. Three.js visualization architecture.
+10. UI wireframe and interaction design.
+11. Development roadmap.
+12. First implementation plan for the A220 Engine Pylon.
+
+Then implement a working prototype containing:
+
+- A transparent aircraft-level visualization.
+- An interactive Engine Pylon assembly.
+- Multiple independently selectable pylon components.
+- Corresponding JSON engineering records.
+- A hierarchical navigation tree.
+- A synchronized engineering information panel.
+- Component isolation and highlighting.
+
+The prototype must demonstrate the complete architecture before the project expands to hundreds of components.
+
+---
+
+## 19. FINAL DESIGN PHILOSOPHY
+
+The most important principle:
+
+**The aircraft is not one 3D model. It is a complete hierarchy of interconnected engineering components, and every component is both a geometric object and an engineering knowledge record.**
+
+The geometry explains what the component looks like.
+
+The database explains what the component is, what it is made of, how it is manufactured, why it exists, and how it interacts with the rest of the aircraft.
+
+The encyclopedia must connect these two dimensions seamlessly.
+
+The final result should allow a student to start with a complete transparent commercial aircraft, select an engine pylon, progressively explore its torque box, select an individual fitting, inspect its geometry, understand its materials and manufacturing processes, and learn its engineering function.
+
+Build this as a long-term, extensible aerospace engineering knowledge platform rather than a one-time visualization project.
+
+**Begin by designing the complete architecture. Do not skip directly to coding the entire aircraft.**

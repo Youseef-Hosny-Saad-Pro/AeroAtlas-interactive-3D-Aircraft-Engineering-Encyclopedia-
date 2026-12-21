@@ -1,0 +1,34 @@
+{
+  "component_id": "FUS-SKIN",
+  "name": "Fuselage Outer Skin",
+  "short_name": "Fuselage Skin",
+  "ata_chapter": "ATA 53",
+  "alternative_names": ["Pressurized Fuselage Shell", "Al-Li Fuselage Skin Panels"],
+  "category": "Fuselage Assembly",
+  "subcategory": "Primary Shell",
+  "component_type": "Semi-Monocoque Pressurized Skin",
+  "aircraft_location": "Full fuselage barrel from radome nose to tail cone",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "Transparent Glass Reference Mode" },
+  "hierarchy": { "parent_id": "FUS-ROOT", "children": [], "depth": 2 },
+  "engineering_description": {
+    "purpose": "Pressurized aerodynamic outer shell rendered in translucent glass mode so internal frames, stringers, bulkheads, floor beams, and system trunks stay clearly visible.",
+    "primary_functions": ["Carry cabin pressurization hoop and longitudinal tension", "Provide low-drag aerodynamic contour", "Contribute to overall fuselage bending & torsion resistance"]
+  },
+  "constituent_parts": [{ "id": "FUS-SKIN-BARREL", "name": "Barrel Skin Panels", "function": "Pressurized aerodynamic shell", "material": { "designation": "Aluminum-lithium alloy class (publicly disclosed A220 fuselage family)", "type": "Al-Li alloy", "status": "DOCUMENTED" }, "manufacturing_process": "Stretch forming & chemical milling", "status": "DOCUMENTED" }],
+  "materials": [{ "material_id": "MAT-AL-LI-2195", "designation": "Aluminum-lithium alloy class (exact station tempers UNKNOWN)", "type": "Aluminium alloys", "rationale": "Lower density and higher damage tolerance than legacy 2024-T3 alloys.", "status": "DOCUMENTED" }],
+  "engineering_properties": { "load_types": ["Internal Pressure Hoop Stress", "Bending", "Torsion", "Shear"], "structural_role": "Primary pressurized skin", "dimensions_note": "ESTIMATED length ~34m / radius ~1.85m for educational visualization.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "FUS-FRAMES", "target_name": "Fuselage Frames & Stringers", "interface_type": "Fastened skin", "description": "Skin riveted and bonded over internal circumferential frames and longitudinal stringers.", "load_transfer": ["Pressure", "Shear", "Bending"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Stretch forming", "Chemical milling", "Automated riveting"], "joining_methods": ["Lap/butt splices with rivets & sealant"], "notes": "Rendered optically translucent by default in Glass Mode; switch to Solid Mode to view opaque surface." },
+  "educational_content": {
+    "basic_explanation": "The fuselage skin is the smooth outer tube that holds cabin air pressure and cuts cleanly through the sky.",
+    "engineering_explanation": "Publicly documented Airbus A220 architecture pairs an aluminum-lithium fuselage barrel with a composite (RTI CFRP) wing and empennage.",
+    "advanced_explanation": "For a thin-walled cylindrical pressure vessel, circumferential hoop stress σ_h = p·R / t is twice the axial stress σ_a = p·R / (2t), governing skin thickness and circumferential crack-stopper design.",
+    "engineering_significance": "Translucent rendering enables seeing structural load paths inside the complete aircraft.",
+    "manufacturing_notes": "Exact A220 panel gauge distribution is proprietary."
+  },
+  "references": [{ "id": "REF-A220-PUB", "title": "Airbus A220 Public Structural Overview", "source": "Published manufacturer summary", "type": "Manufacturer Public Info" }],
+  "related_systems": ["Fuselage Frames & Stringers", "Cabin Pressurization"],
+  "data_confidence": "DOCUMENTED material family; ESTIMATED dimensions.",
+  "verification_status": "DOCUMENTED"
+}

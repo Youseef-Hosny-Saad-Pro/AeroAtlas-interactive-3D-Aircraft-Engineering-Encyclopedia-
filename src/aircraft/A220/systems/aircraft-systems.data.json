@@ -1,0 +1,39 @@
+{
+  "component_id": "SYS-ROOT",
+  "name": "Aircraft Systems Trunks (Conceptual)",
+  "short_name": "Systems Trunks",
+  "ata_chapter": "ATA 24 / 28 / 29 / 36",
+  "alternative_names": ["Hydraulic / Fuel / Bleed / Electrical Routing"],
+  "category": "Hydraulic Systems",
+  "subcategory": "Primary Distribution",
+  "component_type": "Conceptual Multi-System Network",
+  "aircraft_location": "Fuselage belly/crown trunks branching outward along wing leading edges to both engine pylons",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "Educational Schematic" },
+  "hierarchy": { "parent_id": "ACFT-A220", "children": [], "depth": 1 },
+  "engineering_description": {
+    "purpose": "Visualizes how four core commercial aircraft systems travel from fuselage avionics/ECS bays and wing tanks directly to the left and right engine pylons.",
+    "primary_functions": ["Blue: Fuel feed from integral wing tanks (ATA 28)", "Amber: High-pressure hydraulic power (ATA 29)", "Silver: Pneumatic engine bleed air (ATA 36)", "Indigo: Electrical power & avionics harnesses (ATA 24)"]
+  },
+  "constituent_parts": [
+    { "id": "SYS-FUEL", "name": "Fuel Distribution Trunk (Blue)", "function": "Supplies engine feed lines", "material": { "designation": "Aluminum / CRES tubing", "type": "Metallic tubing", "status": "EDUCATIONAL" }, "manufacturing_process": "Tube bending", "status": "EDUCATIONAL" },
+    { "id": "SYS-HYD", "name": "Hydraulic Trunk (Amber)", "function": "Powers actuators & gear", "material": { "designation": "Titanium / CRES tubing", "type": "Metallic tubing", "status": "EDUCATIONAL" }, "manufacturing_process": "Tube bending & swaging", "status": "EDUCATIONAL" },
+    { "id": "SYS-BLEED", "name": "Pneumatic Bleed Trunk (Silver)", "function": "Cabin ECS & wing anti-ice", "material": { "designation": "Titanium / Inconel duct", "type": "Ducting", "status": "EDUCATIONAL" }, "manufacturing_process": "Hydroforming", "status": "EDUCATIONAL" },
+    { "id": "SYS-ELEC", "name": "Electrical / Avionics Bus (Indigo)", "function": "Power & fly-by-wire data", "material": { "designation": "Shielded copper/aluminum bundles", "type": "Wiring harness", "status": "EDUCATIONAL" }, "manufacturing_process": "Harness fabrication", "status": "EDUCATIONAL" }
+  ],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Mixed metallic tubing & shielded wire", "type": "Systems routing", "rationale": "Conceptual color-coded visualization only.", "status": "EDUCATIONAL" }],
+  "engineering_properties": { "load_types": ["Internal Pressure", "Thermal Expansion", "Vibration"], "structural_role": "Non-structural functional distribution", "dimensions_note": "EDUCATIONAL schematic — NOT exact aircraft pipe routing.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "PROP-PYLON-L-SYSIF", "target_name": "Pylon System Interfaces", "interface_type": "System ducting", "description": "Hands off engine fuel, bleed, hydraulic, and FADEC lines at wing-pylon disconnect.", "load_transfer": ["Pressure"], "status": "EDUCATIONAL" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Tube bending", "Bellows welding", "Harness looming"], "joining_methods": ["Cushioned clamps & quick disconnects"], "notes": "Future Phase 4 expansion will separate ATA 21, 24, 27, 28, 29, 34, and 36 into standalone hierarchies." },
+  "educational_content": {
+    "basic_explanation": "Color-coded pipes and cables act like the airplane's circulatory and nervous systems, carrying fuel, pressurized oil, warm air, and electricity throughout the airframe.",
+    "engineering_explanation": "Commercial jets segregate redundant hydraulic and electrical channels physically on opposite sides of the fuselage so an uncontained rotor burst or local fire cannot disable all control channels.",
+    "advanced_explanation": "Zonal Safety Analysis (ZSA) and Particular Risk Assessment (PRA) under CS-25.1309 dictate minimum separation clearances between high-energy pneumatic ducts, fuel lines, and electrical harnesses.",
+    "engineering_significance": "Connects the structural digital twin to multi-system aircraft engineering.",
+    "manufacturing_notes": "Line installations are typically built as pre-tested modular bundles."
+  },
+  "references": [{ "id": "REF-MOIR", "title": "Aircraft Systems", "source": "I. Moir & A. Seabridge", "type": "Textbook" }],
+  "related_systems": ["Pylon System Interfaces", "Fuselage Frames", "Left Wing Box"],
+  "data_confidence": "EDUCATIONAL schematic visualization.",
+  "verification_status": "EDUCATIONAL"
+}

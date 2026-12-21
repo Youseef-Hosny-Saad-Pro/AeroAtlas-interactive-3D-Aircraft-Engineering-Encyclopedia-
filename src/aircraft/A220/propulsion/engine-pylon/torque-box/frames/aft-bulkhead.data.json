@@ -1,0 +1,38 @@
+{
+  "component_id": "PROP-PYLON-L-AFTBLK",
+  "name": "Aft Bulkhead",
+  "short_name": "Aft Bulkhead",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Rear Closing Bulkhead", "Torque Box Rear Frame"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Primary Closing Bulkhead",
+  "aircraft_location": "Aft closing end of the pylon torque box at Fittings R2 and R7/R8",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Closes the rear end of the pylon torque box, anchoring lower aft Fitting R2, side drag/link attach points R7/R8, and the forward edge of the aft heat-shield fairing.",
+    "primary_functions": ["Close aft end of torsion cell", "Support Fitting R2 and R7/R8 link bosses", "Transition load into rear wing attachment and heat shield structure"]
+  },
+  "constituent_parts": [{ "id": "PROP-PYLON-L-AFTBLK-WEB", "name": "Rear Flanged Bulkhead", "function": "Torsion closing cap & link anchor", "material": { "designation": "Titanium alloy class", "type": "Metallic forging/machined plate", "status": "DOCUMENTED" }, "manufacturing_process": "CNC machining", "status": "DOCUMENTED" }],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative class)", "type": "Titanium alloy", "rationale": "High temperature resistance facing exhaust fairing bay.", "status": "DOCUMENTED" }],
+  "engineering_properties": { "load_types": ["Shear", "Drag / Thrust Reaction", "Torsion"], "structural_role": "Closing bulkhead", "dimensions_note": "ESTIMATED from Figure 4.", "mass_note": "UNKNOWN" },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-FIT-R2", "target_name": "Fitting R2", "interface_type": "Bolted lug", "description": "R2 attaches at the lower center edge of the Aft Bulkhead.", "load_transfer": ["Drag", "Vertical"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-PYLON-L-LINK-R78", "target_name": "R7 & R8 Link Attach Points", "interface_type": "Pin joint", "description": "Twin link attach bosses on port/starboard aft bulkhead shoulders.", "load_transfer": ["Side", "Drag"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [],
+  "manufacturing": { "processes": ["5-axis CNC machining", "Hole flanging"], "joining_methods": ["Perimeter shear fasteners"], "notes": "Large central circular cutout matches Figure 4." },
+  "educational_content": {
+    "basic_explanation": "The Aft Bulkhead caps off the back of the pylon torque box and anchors the rear-most wing attachment links.",
+    "engineering_explanation": "It distributes longitudinal drag/thrust-reaction forces arriving through the lower R2 fitting and lateral R7/R8 link bosses around the closed rear frame.",
+    "advanced_explanation": "A closing bulkhead eliminates open-end warping of the torque box cell and doubles as a thermal partition ahead of the rear heat-shielded bay.",
+    "engineering_significance": "Final primary load-bearing frame before the secondary aft fairing cone.",
+    "manufacturing_notes": "Integrated flanged hole saves mass while maintaining high circumferential hoop stiffness."
+  },
+  "drawings": [{ "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "Aft Bulkhead clearly labeled at rear end with circular cutout above R2.", "highlight_note": "Direct visual match." }],
+  "references": [{ "id": "REF-FIG4", "title": "A220 Figure 4: Pylon Torque Box", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }],
+  "related_systems": ["Fitting R2", "R7/R8 Links", "Heat Shield Panel"],
+  "data_confidence": "DOCUMENTED label; ESTIMATED geometry.",
+  "verification_status": "DOCUMENTED"
+}

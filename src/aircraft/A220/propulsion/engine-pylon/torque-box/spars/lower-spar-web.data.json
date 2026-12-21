@@ -1,0 +1,49 @@
+{
+  "component_id": "PROP-PYLON-L-LSWEB",
+  "name": "Lower Spar Web",
+  "short_name": "Lower Spar Web",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Bottom Torque Box Web", "Lower Closing Plate"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Primary Structural Member",
+  "aircraft_location": "Bottom longitudinal closing face of the pylon torque box above the engine core",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Closes the lower face of the pylon torque box, completing the torsion cell and separating the internal box bay from the engine core radiant thermal environment.",
+    "primary_functions": ["Complete closed-section shear flow path", "React lower bending compression/tension forces", "Provide mounting surface for Fire Seal Depressor and AEMF reinforcement"]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-LSWEB-PAN", "name": "Lower Web Panels", "function": "Shear membrane & thermal interface", "material": { "designation": "Titanium alloy class", "type": "Metallic alloy", "status": "DOCUMENTED" }, "manufacturing_process": "CNC machined / sheet formed", "status": "DOCUMENTED" }
+  ],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative class)", "type": "Titanium alloy", "rationale": "Closest structural box web to engine core heat soak.", "status": "DOCUMENTED" }],
+  "engineering_properties": {
+    "load_types": ["Shear", "Compression", "Tension", "Thermal Gradient"],
+    "structural_role": "Lower closing shear web",
+    "dimensions_note": "ESTIMATED lofted curve matching Figure 4.",
+    "mass_note": "UNKNOWN"
+  },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-AEMF", "target_name": "Aft Engine Mount Fitting", "interface_type": "Bolted lug", "description": "Reinforced cutout bay ties into AEMF saddle beneath AEMB.", "load_transfer": ["Thrust", "Vertical"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-PYLON-L-FIRESD", "target_name": "Fire Seal Depressor", "interface_type": "Thermal shield mount", "description": "Lower belly supports fire seal interface.", "load_transfer": ["Pressure", "Thermal"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [],
+  "manufacturing": {
+    "processes": ["5-axis CNC machining", "Sheet forming"],
+    "joining_methods": ["Lockbolts & shear fasteners"],
+    "notes": "Thermal expansion clearances must be coordinated with the Fire Seal Depressor."
+  },
+  "educational_content": {
+    "basic_explanation": "This is the bottom floor plate of the pylon torque box, sitting right above the hot jet engine core.",
+    "engineering_explanation": "Under positive upward gust/thrust pitching moments, the lower spar web carries high axial forces opposite in sign to the upper spar web, while closing the torsion loop.",
+    "advanced_explanation": "Because the lower web is closer to the hot engine case than the upper web, through-depth temperature gradients induce differential thermal strain ε_th = α·ΔT, creating self-equilibrating thermal stresses accounted for during fatigue sizing.",
+    "engineering_significance": "Protects internal torque-box structure from engine compartment heat and fire ingress.",
+    "manufacturing_notes": "Circular lightening holes reduce weight in lower-shear central bays."
+  },
+  "drawings": [{ "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "Lower Spar Web labeled along the bottom inner surface.", "highlight_note": "Cutaway exposes lower web bays directly." }],
+  "references": [{ "id": "REF-FIG4", "title": "A220 54-50 Pylons — Figure 4", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }],
+  "related_systems": ["AEMF", "Fire Seal Depressor", "Torque Box"],
+  "data_confidence": "DOCUMENTED label; ESTIMATED geometry; UNKNOWN alloy thickness.",
+  "verification_status": "DOCUMENTED"
+}

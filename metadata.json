@@ -1,0 +1,6 @@
+{
+  "name": "AeroAtlas — Aircraft Engineering Encyclopedia",
+  "description": "An interactive 3D commercial aircraft engineering encyclopedia and modular digital twin featuring the Airbus A220 with a multi-component Engine Pylon assembly, synchronized CAD tree, and verified-confidence engineering database.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

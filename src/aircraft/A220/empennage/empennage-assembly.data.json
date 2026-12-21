@@ -1,0 +1,37 @@
+{
+  "component_id": "EMP-ROOT",
+  "name": "Empennage Assembly",
+  "short_name": "Empennage",
+  "ata_chapter": "ATA 55",
+  "alternative_names": ["Tail Unit", "Vertical & Horizontal Stabilizers"],
+  "category": "Empennage Assembly",
+  "subcategory": "Tail Structure",
+  "component_type": "Primary Stabilizer Assembly",
+  "aircraft_location": "Aft fuselage tail cone (Z = −10.8m to −17.8m)",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "Glass Reference Mode" },
+  "hierarchy": { "parent_id": "ACFT-A220", "children": [], "depth": 1 },
+  "engineering_description": {
+    "purpose": "Provides directional (vertical stabilizer & rudder) and longitudinal pitch (horizontal stabilizer & elevators) aerodynamic stability and control.",
+    "primary_functions": ["Maintain yaw and pitch static/dynamic stability", "Provide pitch trim via trimmable horizontal stabilizer (THS)", "Counteract asymmetric one-engine-inoperative yaw moment"]
+  },
+  "constituent_parts": [
+    { "id": "EMP-VFIN", "name": "Vertical Stabilizer & Rudder", "function": "Directional stability & yaw control", "material": { "designation": "CFRP composite torque box", "type": "Composite", "status": "DOCUMENTED" }, "manufacturing_process": "Composite layup / curing", "status": "DOCUMENTED" },
+    { "id": "EMP-HSTAB", "name": "Horizontal Stabilizer & Elevators", "function": "Longitudinal stability & pitch trim", "material": { "designation": "CFRP composite torque box", "type": "Composite", "status": "DOCUMENTED" }, "manufacturing_process": "Composite layup / curing", "status": "DOCUMENTED" }
+  ],
+  "materials": [{ "material_id": "MAT-CFRP-EPOXY", "designation": "CFRP Composite Class", "type": "Carbon-fiber composite", "rationale": "High stiffness-to-weight to resist tail aeroelastic flutter and minimize aft CG weight.", "status": "DOCUMENTED" }],
+  "engineering_properties": { "load_types": ["Lateral Rudder Bending", "Pitch Trim Bending", "Torsion", "Gust Loads"], "structural_role": "Primary aerodynamic stabilizer", "dimensions_note": "ESTIMATED geometry.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "FUS-FRAMES", "target_name": "Fuselage Aft Frames", "interface_type": "Bolted lug", "description": "Fin spars bolt to heavy aft fuselage ring frames; THS mounts via screwjack pivot.", "load_transfer": ["Bending", "Shear", "Torsion"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Automated composite layup", "Autoclave curing", "Honeycomb rudder bonding"], "joining_methods": ["Root shear lugs & splice bolts"], "notes": "Future Phase 4 expansion will separate V-fin, rudder, H-stab, and elevators into individual files." },
+  "educational_content": {
+    "basic_explanation": "The tail stabilizes the aircraft like feathers on an arrow, keeping it pointing straight into the wind and letting pilots steer pitch (up/down) and yaw (left/right).",
+    "engineering_explanation": "The vertical fin is sized primarily by the critical one-engine-inoperative (OEI) minimum control speed (V_MCG / V_MCA) during takeoff.",
+    "advanced_explanation": "Keeping empennage weight low is doubly valuable because every kilogram saved at the aft tail reduces nose ballast requirements and tail-down trim drag.",
+    "engineering_significance": "Directly visible behind the aft pressure bulkhead in Glass Mode.",
+    "manufacturing_notes": "Composite skins bonded to spars minimize drag-inducing fasteners."
+  },
+  "references": [{ "id": "REF-RAYMER", "title": "Aircraft Design: A Conceptual Approach", "source": "D.P. Raymer", "type": "Textbook" }],
+  "related_systems": ["ATA 27 Flight Controls", "Aft Fuselage"],
+  "data_confidence": "DOCUMENTED structural concept; ESTIMATED geometry.",
+  "verification_status": "DOCUMENTED"
+}

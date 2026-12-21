@@ -1,0 +1,34 @@
+{
+  "component_id": "LDG-NOSE",
+  "name": "Nose Landing Gear Assembly",
+  "short_name": "Nose Gear",
+  "ata_chapter": "ATA 32-20",
+  "alternative_names": ["NLG", "Nose Shock Strut"],
+  "category": "Landing Gear Assembly",
+  "subcategory": "Nose Gear",
+  "component_type": "Retractable Shock-Strut Assembly",
+  "aircraft_location": "Forward fuselage wheel bay beneath flight deck",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "Extended Ground Position" },
+  "hierarchy": { "parent_id": "LDG-ROOT", "children": [], "depth": 2 },
+  "engineering_description": {
+    "purpose": "Supports forward aircraft weight, absorbs touchdown vertical shock via an oleo-pneumatic strut, and provides ground nosewheel steering.",
+    "primary_functions": ["Support static/braking forward weight (~8–15% typical)", "Steer aircraft during taxi", "Retract forward into unpressurized wheel well"]
+  },
+  "constituent_parts": [{ "id": "LDG-NOSE-STRUT", "name": "Oleo Strut & Twin Wheels", "function": "Shock absorption & steering", "material": { "designation": "High-strength steel / aluminum alloy class", "type": "Metallic forging", "status": "EDUCATIONAL" }, "manufacturing_process": "Forging & precision grinding", "status": "EDUCATIONAL" }],
+  "materials": [{ "material_id": "MAT-STEEL-155PH", "designation": "Ultra-high-strength steel class (300M typical)", "type": "Steel alloy", "rationale": "Compact diameter under severe landing impact and braking loads.", "status": "DOCUMENTED" }],
+  "engineering_properties": { "load_types": ["Vertical Impact", "Drag Braking", "Lateral Steering Torque"], "structural_role": "Primary ground load gear", "dimensions_note": "ESTIMATED geometry grounded flush at Y = −4.25m.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "FUS-FRAMES", "target_name": "Forward Fuselage Bulkheads", "interface_type": "Pin joint", "description": "Trunnion pins mount to reinforced forward wheel bay beams.", "load_transfer": ["Vertical", "Drag"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Closed-die forging", "Precision cylindrical grinding", "Chrome/HVOF coating"], "joining_methods": ["Trunnion & drag-brace pins"], "notes": "Single-source conceptual representation." },
+  "educational_content": {
+    "basic_explanation": "The nose landing gear steers the airplane on the runway and acts like a heavy-duty hydraulic bicycle fork during landing.",
+    "engineering_explanation": "Oleo-pneumatic struts dissipate kinetic landing energy through oil forced across a metered orifice while compressed nitrogen provides spring recovery.",
+    "advanced_explanation": "Dynamic braking weight transfer shifts additional vertical load onto the nose gear during max deceleration, governing drag-brace buckling sizing.",
+    "engineering_significance": "Establishes ground clearance datum beneath engine nacelles.",
+    "manufacturing_notes": "Requires corrosion-protective plating and magnetic-particle NDT."
+  },
+  "references": [{ "id": "REF-CURREY", "title": "Aircraft Landing Gear Design", "source": "N.S. Currey", "type": "Textbook" }],
+  "related_systems": ["ATA 29 Hydraulics", "Forward Fuselage"],
+  "data_confidence": "EDUCATIONAL envelope; exact strut sizing UNKNOWN.",
+  "verification_status": "EDUCATIONAL"
+}

@@ -1,0 +1,34 @@
+{
+  "component_id": "LDG-MAIN",
+  "name": "Main Landing Gear Assemblies",
+  "short_name": "Main Gear",
+  "ata_chapter": "ATA 32-10",
+  "alternative_names": ["MLG", "Main Shock Struts & Wheel Trucks"],
+  "category": "Landing Gear Assembly",
+  "subcategory": "Main Gear",
+  "component_type": "Retractable Primary Ground Structure",
+  "aircraft_location": "Left and right inboard wing/keel gear bays behind center wing box",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "Extended Ground Position" },
+  "hierarchy": { "parent_id": "LDG-ROOT", "children": [], "depth": 2 },
+  "engineering_description": {
+    "purpose": "Carries approximately 85–92% of static aircraft weight on the ground, absorbs peak touchdown vertical energy, and provides primary wheel braking.",
+    "primary_functions": ["Absorb high sink-rate landing impacts", "House carbon multi-disc wheel brakes", "Retract inward into belly fairing gear bay"]
+  },
+  "constituent_parts": [{ "id": "LDG-MAIN-BOGIE", "name": "Twin-Wheel Main Struts (LH & RH)", "function": "Primary ground load absorption & braking", "material": { "designation": "Ultra-high-strength alloy steel (300M class)", "type": "Steel forging", "status": "DOCUMENTED" }, "manufacturing_process": "Closed-die forging & precision machining", "status": "DOCUMENTED" }],
+  "materials": [{ "material_id": "MAT-STEEL-155PH", "designation": "High-strength 300M steel class (representative)", "type": "Steel alloy", "rationale": "Extreme yield strength (~1,900 MPa) keeps strut slender inside wing fairing.", "status": "DOCUMENTED" }],
+  "engineering_properties": { "load_types": ["Vertical Impact", "Spin-Up Drag", "Side Drift", "Braking Torque"], "structural_role": "Primary landing gear", "dimensions_note": "ESTIMATED geometry grounded flush at Y = −4.25m.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "WING-L-BOX", "target_name": "Left Wing Box Structure", "interface_type": "Pin joint", "description": "Attaches via trunnion gear beam behind wing rear spar.", "load_transfer": ["Vertical", "Drag", "Side"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Closed-die forging", "Deep-hole boring", "Shot peening & plating"], "joining_methods": ["Large spherical trunnion bearings"], "notes": "LH and RH legs modeled as one assembly node in Phase 1 prototype." },
+  "educational_content": {
+    "basic_explanation": "The main landing gear carries almost all the airplane's weight during takeoff and landing and contains the powerful disc brakes that stop the jet.",
+    "engineering_explanation": "Side braces triangulate each vertical oleo strut against lateral drift loads during crosswind landings while folding cleanly during retraction.",
+    "advanced_explanation": "Landing gear fatigue spectra combine high-stress rare hard landings with thousands of taxi turns, spin-up spring-back oscillations, and brake-induced thermal cycles.",
+    "engineering_significance": "Directly sets the height clearance for the low-slung geared turbofan engine nacelles.",
+    "manufacturing_notes": "Requires ultra-clean vacuum-melted steel to prevent non-metallic inclusion crack initiation."
+  },
+  "references": [{ "id": "REF-CURREY", "title": "Aircraft Landing Gear Design", "source": "N.S. Currey", "type": "Textbook" }],
+  "related_systems": ["ATA 29 Hydraulics", "Center Wing Box"],
+  "data_confidence": "EDUCATIONAL envelope; exact gear dimensions UNKNOWN.",
+  "verification_status": "EDUCATIONAL"
+}

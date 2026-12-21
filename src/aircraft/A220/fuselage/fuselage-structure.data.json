@@ -1,0 +1,42 @@
+{
+  "component_id": "FUS-FRAMES",
+  "name": "Fuselage Frames, Stringers & Pressure Bulkheads",
+  "short_name": "Frames & Bulkheads",
+  "ata_chapter": "ATA 53",
+  "alternative_names": ["Ring Frames", "Longerons", "Aft Dome Pressure Bulkhead"],
+  "category": "Fuselage Assembly",
+  "subcategory": "Primary Internal Structure",
+  "component_type": "Internal Structural Skeleton",
+  "aircraft_location": "Full pressurized cabin interior beneath outer skin",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "Educational Structural Cutaway" },
+  "hierarchy": { "parent_id": "FUS-ROOT", "children": [], "depth": 2 },
+  "engineering_description": {
+    "purpose": "Semi-monocoque internal skeleton of ring frames, longitudinal stringers, cabin floor deck, center wing box carry-through, and forward/aft pressure bulkheads.",
+    "primary_functions": ["Maintain fuselage cross-section against bending ovalization", "Arrest longitudinal pressure cracks", "Carry cabin floor & passenger payload", "Seal pressurized cabin against unpressurized radome/tail cone"]
+  },
+  "constituent_parts": [
+    { "id": "FUS-RING", "name": "Circumferential Frames", "function": "Cross-section stability & crack arrest", "material": { "designation": "Al-Li / Aluminum alloy class", "type": "Metallic alloy", "status": "EDUCATIONAL" }, "manufacturing_process": "Stretch forming / CNC machining", "status": "EDUCATIONAL" },
+    { "id": "FUS-BLK-AFT", "name": "Aft Pressure Bulkhead", "function": "Domed cabin pressure seal", "material": { "designation": "CFRP composite class (typical modern airliners)", "type": "Composite dome", "status": "EDUCATIONAL" }, "manufacturing_process": "AFP / autoclave curing", "status": "EDUCATIONAL" }
+  ],
+  "materials": [
+    { "material_id": "MAT-AL-LI-2195", "designation": "Aluminum-lithium alloy class", "type": "Aluminium alloys", "rationale": "Standard modern narrowbody fuselage internal construction.", "status": "DOCUMENTED" },
+    { "material_id": "MAT-CFRP-EPOXY", "designation": "CFRP (representative aft dome class)", "type": "Carbon-fiber composite", "rationale": "High pressure-dome fatigue life.", "status": "EDUCATIONAL" }
+  ],
+  "engineering_properties": { "load_types": ["Bending", "Cabin ΔP", "Shear", "Floor Inertia"], "structural_role": "Primary internal airframe skeleton", "dimensions_note": "EDUCATIONAL spacing (~26 frames shown conceptually, fewer than real aircraft).", "mass_note": "UNKNOWN" },
+  "connections": [
+    { "target_id": "WING-L-BOX", "target_name": "Left Wing Box Structure", "interface_type": "Structural bulkhead", "description": "Wing spars splice into center wing-box carry-through frames.", "load_transfer": ["Bending", "Shear", "Torsion"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [],
+  "manufacturing": { "processes": ["CNC machining", "Stretch forming", "Composite molding"], "joining_methods": ["Shear ties, clips, and riveted splices"], "notes": "Conceptual frame count kept lean for clear visualization." },
+  "educational_content": {
+    "basic_explanation": "Inside the glass fuselage you can see a rib cage of metal rings (frames) and long rails (stringers) capped at both ends by domed pressure walls (bulkheads).",
+    "engineering_explanation": "A semi-monocoque fuselage shares bending loads between stringers and skin while frames preserve the circular shape under pressurization and floor loads.",
+    "advanced_explanation": "The curved rear pressure dome converts bending-heavy flat-plate loads into efficient membrane tension, lowering structural mass across thousands of pressurization cycles.",
+    "engineering_significance": "Shows clearly how the wing carry-through box interrupts the lower fuselage barrel.",
+    "manufacturing_notes": "Individual frame stations will be decomposed into standalone files in Phase 4 expansion."
+  },
+  "references": [{ "id": "REF-NIU", "title": "Airframe Structural Design", "source": "Michael C.Y. Niu", "type": "Textbook" }],
+  "related_systems": ["Fuselage Outer Skin", "Center Wing Box"],
+  "data_confidence": "EDUCATIONAL structural layout; exact frame pitch UNKNOWN.",
+  "verification_status": "EDUCATIONAL"
+}

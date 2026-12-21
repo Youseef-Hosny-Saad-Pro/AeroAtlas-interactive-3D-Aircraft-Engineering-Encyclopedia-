@@ -1,0 +1,48 @@
+{
+  "component_id": "PROP-PYLON-L-SKIN-R",
+  "name": "Right Side Skin (Torque Box)",
+  "short_name": "Right Side Skin",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Starboard Torque Box Side Skin", "Inboard Shear Web"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Primary Structural Member",
+  "aircraft_location": "Inboard (+X) vertical face of the left engine pylon torque box",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Inboard vertical shear web forming the opposite side wall of the torque box, remaining visible inside the cutaway of Figure 4.",
+    "primary_functions": ["Carry vertical and torsional shear loads", "Support inner frame shear ties", "Close the torque box opposite the left side skin"]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-SKIN-R-PNL", "name": "Inboard Side Skin Panel", "function": "Primary vertical shear web", "material": { "designation": "Titanium sheet class (representative)", "type": "Metallic sheet", "status": "ESTIMATED" }, "manufacturing_process": "Sheet forming / CNC pocket milling", "status": "DOCUMENTED" }
+  ],
+  "materials": [{ "material_id": "MAT-TI-15333", "designation": "Beta-titanium sheet class (representative)", "type": "Titanium alloy", "rationale": "Exact A220 alloy specification requires OEM verification.", "status": "ESTIMATED" }],
+  "engineering_properties": {
+    "load_types": ["Vertical Shear", "Torsion", "Bending"],
+    "structural_role": "Primary vertical shear web",
+    "dimensions_note": "ESTIMATED loft matching Figure 4.",
+    "mass_note": "UNKNOWN"
+  },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-USCHORD", "target_name": "Upper Spar Chord", "interface_type": "Fastened skin", "description": "Continuous fastener line along inboard upper chord.", "load_transfer": ["Shear"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [],
+  "manufacturing": {
+    "processes": ["Contour forming", "Chemical milling"],
+    "joining_methods": ["Lockbolts & shear rivets"],
+    "notes": "Forms the far background wall visible in Figure 4."
+  },
+  "educational_content": {
+    "basic_explanation": "This is the right-hand (fuselage-facing) vertical metal wall of the torque box.",
+    "engineering_explanation": "Together with the left side skin, it shares the vertical shear load produced by engine weight and thrust pitching moments. Having two parallel shear webs gives fail-safe redundancy.",
+    "advanced_explanation": "Under combined torsion T and vertical shear V, shear flow adds on one side skin (q = q_V + q_T) and subtracts on the opposite skin (q = q_V − q_T), driving asymmetric sizing.",
+    "engineering_significance": "Critical element in the closed-cell torsional load path.",
+    "manufacturing_notes": "Requires corrosion-inhibiting sealant between mating titanium/fastener surfaces."
+  },
+  "drawings": [{ "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "Right Side Skin labeled as the far wall inside the cutaway.", "highlight_note": "Direct visual match." }],
+  "references": [{ "id": "REF-FIG4", "title": "A220 Figure 4: Pylon Torque Box", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }],
+  "related_systems": ["Left Side Skin", "Upper Spar Chord", "Frames 1–3"],
+  "data_confidence": "DOCUMENTED identification; ESTIMATED geometry.",
+  "verification_status": "DOCUMENTED"
+}

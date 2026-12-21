@@ -1,0 +1,71 @@
+{
+  "component_id": "PROP-PYLON-L-FEMB",
+  "name": "Forward Engine Mount Bulkhead (FEMB)",
+  "short_name": "FEMB",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Forward Engine Mount Frame", "Front Mount Bulkhead"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Primary Forged Bulkhead",
+  "aircraft_location": "Forward closing bulkhead of the pylon torque box directly aft of FCSB",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figures 3 & 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Primary machined bulkhead receiving the engine's forward mount vertical, lateral, and roll-reaction loads and distributing them into the torque box skins and spars, while anchoring the cantilevered FCSB forward.",
+    "primary_functions": ["React forward engine fan/core mount loads", "Anchor Fan Cowling Support Beam (FCSB)", "Close forward face of the torque box against fire and torsional distortion"]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-FEMB-WEB", "name": "Bulkhead Web & Pocketed Flange", "function": "Distributes concentrated mount forces across box walls", "material": { "designation": "Titanium alloy class (representative Ti-6Al-4V)", "type": "Metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Closed-die forging + 5-axis CNC machining", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FEMB-FCSBFL", "name": "FCSB Attachment Flange & Tie Rod Fittings", "function": "Bolts the cantilevered Fan Cowling Support Beam forward and anchors tie rods", "material": { "designation": "Titanium alloy class (representative Ti-6Al-4V)", "type": "Metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Integral forged flange + CNC", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FEMB-SHEAR", "name": "Shear Pin Holes with Bushings", "function": "Take in-plane shear loads cleanly without overloading tension bolts", "material": { "designation": "CRES / PH steel bushings", "type": "Steel alloy", "status": "ESTIMATED" }, "manufacturing_process": "Precision boring & press-fit bushing", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FEMB-TBOLT", "name": "Tension Bolts (4x) — Hardware C", "function": "Primary vertical clamping bolts securing the forward engine mount", "material": { "designation": "High-strength alloy / Inconel / CRES class", "type": "Steel / superalloy fastener", "status": "ESTIMATED" }, "manufacturing_process": "Cold/hot heading, rolled threads, NDT", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FEMB-GSE", "name": "Engine GSE Attach Lugs", "function": "Hoist interface for Ground Support Equipment during engine changes", "material": { "designation": "Titanium alloy class", "type": "Integral forged lug", "status": "DOCUMENTED" }, "manufacturing_process": "Integral forging + CNC", "status": "DOCUMENTED" }
+  ],
+  "materials": [
+    { "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative forging class)", "type": "Titanium alloy", "rationale": "High fatigue strength, heat resistance, and toughness under concentrated lug loads.", "status": "DOCUMENTED" },
+    { "material_id": "MAT-STEEL-155PH", "designation": "15-5PH / CRES bearing bushing & bolt class", "type": "Steel alloy", "rationale": "High bearing wear resistance and preload retention for removable shear pins and tension bolts.", "status": "ESTIMATED" }
+  ],
+  "engineering_properties": {
+    "load_types": ["Vertical Tension/Compression", "In-Plane Shear", "Bending", "Concentrated Bearing", "Thermal"],
+    "structural_role": "Primary load-introduction bulkhead",
+    "critical_failure_modes": ["Lug shear tear-out", "Bearing ovalization", "Tension bolt fatigue / loss of preload", "Corner fillet fatigue"],
+    "dimensions_note": "ESTIMATED proportions matching Figures 3, 4 & 6.",
+    "mass_note": "UNKNOWN"
+  },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-FCSB", "target_name": "Fan Cowling Support Beam", "interface_type": "Structural bulkhead", "description": "FCSB bolts forward from the FEMB FCSB Attachment Flange and Tie Rod Attach Fittings.", "load_transfer": ["Vertical", "Bending"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-ENG-L-CORE", "target_name": "Left Engine Core & Fan Case", "interface_type": "Tension bolts (4x) + shear pins", "description": "Forward engine mount yoke attaches to FEMB lower face via 4x tension bolts and bushed shear pins.", "load_transfer": ["Vertical", "Side", "Roll"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [
+    { "from_id": "PROP-PYLON-L-FEMB", "to_id": "PROP-PYLON-L-USWEB", "load_type": "Vertical", "description": "Distributes forward engine weight from 4x tension bolts into upper/lower webs and side skins.", "status": "EDUCATIONAL", "points": [[-5.6, -1.10, 2.60], [-5.6, -0.58, 2.60]] }
+  ],
+  "manufacturing": {
+    "processes": ["Closed-die forging", "5-axis CNC machining", "Line boring"],
+    "joining_methods": ["4x primary tension bolts + shear pins with bushings + perimeter shear bolts"],
+    "quality_inspection": ["Ultrasonic billet inspection", "CMM bore concentricity", "Fluorescent penetrant inspection (FPI)"],
+    "notes": "Separating vertical tension (4x Tension Bolts) from horizontal shear (bushed Shear Pin Holes) improves fatigue life and speeds engine drop-out maintenance."
+  },
+  "educational_content": {
+    "basic_explanation": "FEMB stands for Forward Engine Mount Bulkhead. It is the thick, sculpted metal plate at the front of the pylon box that carries the front half of the jet engine's weight with four heavy tension bolts and shear pins, and supports the Fan Cowling Support Beam.",
+    "engineering_explanation": "As shown in Figure 6 (Details A & C), the forward mount separates clamping tension (four vertical tension bolts) from lateral/axial shear (bushed shear pin holes). It also integrates the FCSB Attachment Flange, Tie Rod Attach Fittings, and Engine GSE hoist lugs into one forged frame.",
+    "advanced_explanation": "Preloaded tension bolts maintain clamping contact across the mount pad under alternating flight loads, minimizing cyclic bolt stress amplitude according to joint stiffness ratios. Separate shear bushings eliminate bending stress in the bolt shanks. Lug margins check net-section tension, double-plane shear tear-out, and bearing stress.",
+    "engineering_significance": "Critical single-station load introduction zone; typically inspected via scheduled NDT during heavy checks and engine removals.",
+    "key_equations": [{ "label": "Lug Bearing Stress", "expression": "σ_br = P / (D · t)", "explanation": "Nominal projected bearing stress across pin diameter D and lug thickness t." }],
+    "manufacturing_notes": "Forging aligns titanium grain flow circumferentially around the lug bore, improving transverse ductility and fracture toughness."
+  },
+  "drawings": [
+    { "title": "A220 Figure 6: Engine Mounts", "figure_code": "ATA 54-50 Fig. 6 (A & C)", "asset_path": "/assets/aistudio/image_294a6a10.png", "caption": "FEMB showing FCSB Attachment Flange, Tie Rod Fittings, GSE Lugs, Shear Pin Bushings, and 4x Tension Bolts.", "highlight_note": "Direct visual match." },
+    { "title": "A220 Figure 7: Fan Cowling Support Beam", "figure_code": "ATA 54-50 Fig. 7", "asset_path": "/assets/aistudio/image_796add8e.png", "caption": "Shows twin FCSB Tie Rods anchored straight into FEMB upper attach fittings.", "highlight_note": "Tie-rod interface match." },
+    { "title": "A220 Figure 3: Pylon", "figure_code": "CS1_CS3_5440_001", "asset_path": "/assets/aistudio/image_a2762268.png", "caption": "FEMB positioned immediately aft of FCSB.", "highlight_note": "Exact label match." },
+    { "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "FEMB closing the forward end of the torque box.", "highlight_note": "Shows twin upper attach ears." }
+  ],
+  "references": [
+    { "id": "REF-FIG6", "title": "A220 Figure 6: Engine Mounts", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_294a6a10.png" },
+    { "id": "REF-FIG7", "title": "A220 Figure 7: Fan Cowling Support Beam", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_796add8e.png" },
+    { "id": "REF-FIG3", "title": "A220 Figure 3: Pylon", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_a2762268.png" },
+    { "id": "REF-FIG4", "title": "A220 Figure 4: Pylon Torque Box", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }
+  ],
+  "related_systems": ["FCSB", "Engine Forward Mount", "Torque Box", "AEMF"],
+  "data_confidence": "DOCUMENTED naming and mount hardware topology (Figs. 3, 4 & 6); ESTIMATED dimensions; UNKNOWN OEM mass & alloy temper.",
+  "verification_status": "DOCUMENTED"
+}

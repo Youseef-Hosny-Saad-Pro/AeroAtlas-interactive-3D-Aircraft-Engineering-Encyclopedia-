@@ -1,0 +1,46 @@
+{
+  "component_id": "PROP-PYLON-L-AEMB",
+  "name": "Aft Engine Mount Bulkhead (AEMB)",
+  "short_name": "AEMB",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Rear Engine Mount Bulkhead", "Aft Mount Frame"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Primary Forged Bulkhead",
+  "aircraft_location": "Aft-mid torque box station directly above AEMF and beneath wing attach fittings R3 & R4",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Heavy forged bulkhead directly linking the lower Aft Engine Mount Fitting (AEMF) to the upper wing attach fittings R3 and R4, forming the primary vertical shear bridge at the rear engine mount.",
+    "primary_functions": ["Transfer aft engine vertical, side, and torque loads upward from AEMF", "Feed directly into wing attach fittings R3 and R4", "Close the high-shear rear engine bay"]
+  },
+  "constituent_parts": [{ "id": "PROP-PYLON-L-AEMB-BODY", "name": "AEMB Forged Bulkhead & Lower Mount Pad", "function": "Primary rear vertical load bridge", "material": { "designation": "Titanium alloy class (representative Ti-6Al-4V)", "type": "Metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Closed-die forging + 5-axis CNC", "status": "DOCUMENTED" }],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative forging class)", "type": "Titanium alloy", "rationale": "High temperature resistance near engine turbine section and fatigue strength.", "status": "DOCUMENTED" }],
+  "engineering_properties": {
+    "load_types": ["Vertical Shear", "Thrust Torque", "Lateral Shear", "Bending"],
+    "structural_role": "Primary rear load-bridge bulkhead",
+    "critical_failure_modes": ["Pad bolt pull-out", "Web shear buckling", "Thermal-mechanical fatigue"],
+    "dimensions_note": "ESTIMATED from Figure 4.",
+    "mass_note": "UNKNOWN"
+  },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-AEMF", "target_name": "Aft Engine Mount Fitting (AEMF)", "interface_type": "Bolted lug", "description": "AEMF bolts directly to AEMB lower machined pad.", "load_transfer": ["Thrust", "Vertical", "Torque"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-PYLON-L-FIT-R34", "target_name": "Fittings R3 & R4", "interface_type": "Bolted lug", "description": "Directly above AEMB on upper torque box shoulders.", "load_transfer": ["Vertical", "Torsion"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [
+    { "from_id": "PROP-PYLON-L-AEMF", "to_id": "PROP-PYLON-L-FIT-R34", "load_type": "Vertical", "description": "Direct vertical shear column through AEMB into R3/R4.", "status": "EDUCATIONAL", "points": [[-5.6, -1.42, 0.41], [-5.6, -0.78, 0.41], [-5.6, -0.20, 0.41]] }
+  ],
+  "manufacturing": { "processes": ["Closed-die forging", "5-axis CNC machining", "Precision bolt-hole reaming"], "joining_methods": ["High-strength shear bolts"], "notes": "One of the highest-loaded cross-sections in the entire propulsion mount system." },
+  "educational_content": {
+    "basic_explanation": "AEMB stands for Aft Engine Mount Bulkhead. It is the tough vertical backbone plate connecting the rear engine mount (underneath) straight up to the main wing attach lugs (on top).",
+    "engineering_explanation": "Placing the AEMB directly between AEMF below and R3/R4 above gives rear engine loads a short, direct, high-stiffness structural path straight into the wing box.",
+    "advanced_explanation": "Engine torque reaction produces a vertical push-pull force pair (±F = Q / d) across the aft mount yoke. AEMB transfers that couple across the box depth into the twin wing lugs R3 and R4, reducing twist transmitted down the pylon.",
+    "engineering_significance": "Short load paths minimize structural mass and deflection.",
+    "manufacturing_notes": "Forged billet grain orientation maximizes vertical load path strength."
+  },
+  "drawings": [{ "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "AEMB explicitly labeled above AEMF and ahead of Aft Bulkhead.", "highlight_note": "Direct visual match." }],
+  "references": [{ "id": "REF-FIG4", "title": "A220 Figure 4: Pylon Torque Box", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }],
+  "related_systems": ["AEMF", "Fittings R3 & R4", "Aft Bulkhead"],
+  "data_confidence": "DOCUMENTED naming and topology; ESTIMATED dimensions.",
+  "verification_status": "DOCUMENTED"
+}

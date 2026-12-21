@@ -1,0 +1,70 @@
+{
+  "component_id": "PROP-PYLON-L-SYSIF",
+  "name": "Pylon System Interfaces & Drainage",
+  "short_name": "System Interfaces",
+  "ata_chapter": "ATA 24 / 28 / 29 / 36 / 73",
+  "alternative_names": ["Pylon Disconnect Panel", "Fuel Shroud & Drainage System", "QEC Interfaces"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Systems Integration",
+  "component_type": "Multi-System Routing & Drainage Assembly",
+  "aircraft_location": "Upper spine, Wet Bay (Frames 2–3), lower torque box floor, and aft pylon heat-shield bay",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figures 3 & 9" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L", "children": [], "depth": 3 },
+  "engineering_description": {
+    "purpose": "Routes segregated fuel feed (blue), motive flow fuel line, hydraulics (amber), bleed air (stainless), and electrical harnesses (indigo) from wing to engine, while safely isolating and draining any leaked fuel or condensation overboard via shrouded fuel joints, the Frame 2–3 Wet Bay, T-Fitting, Flame Arrestor, and Overboard Drain.",
+    "primary_functions": [
+      "Supply pressurized Engine Feed Fuel Line and Motive Flow Fuel Line with secondary containment shrouds",
+      "Contain and drain leaks inside the sealed Wet Bay between Frame 2 and Frame 3",
+      "Merge Wet Bay Drain and red Fuel Line Shroud drains at the aft T-Fitting into the aft Drain Line",
+      "Protect the aft overboard exit with an inline Flame Arrestor",
+      "Route Torque Box condensation along both lower edges to the Torque Box Condensation Overboard Drains"
+    ]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-SYS-FUEL", "name": "Engine Feed & Motive Flow Fuel Lines", "function": "Primary Jet-A engine supply and secondary motive flow fuel return/transfer line", "material": { "designation": "Aluminum / CRES alloy tubing", "type": "Metallic tubing", "status": "DOCUMENTED" }, "manufacturing_process": "Tube bending & swaged fittings", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-SYS-SHROUD", "name": "Fuel Line Shroud (Aft Pylon Section)", "function": "Double-walled containment housings around fuel couplings with red shroud drain tubes", "material": { "designation": "Metallic containment housing class", "type": "Secondary shroud", "status": "ESTIMATED" }, "manufacturing_process": "Machined sleeve & brazed drain boss", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-SYS-WETBAY", "name": "Wet Bay & Wet Bay Drain (Frames 2–3)", "function": "Sealed internal sump collecting any fluid seepage and routing it aft to the T-Fitting", "material": { "designation": "Fuel-resistant sealant & metallic tubing", "type": "Drainage bay", "status": "EDUCATIONAL" }, "manufacturing_process": "Fillet sealing + tubing assembly", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-SYS-TEE", "name": "T-Fitting & Aft Drain Line", "function": "Merges Wet Bay Drain and red shroud drain lines into the common overboard drain tube", "material": { "designation": "CRES / aluminum tubing & tee fitting", "type": "Fluid manifold", "status": "ESTIMATED" }, "manufacturing_process": "CNC tee fitting & flared tube nuts", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-SYS-ARRESTOR", "name": "Flame Arrestor & Overboard Drain", "function": "Prevents exterior ignition sources from propagating back into shrouded fuel compartments", "material": { "designation": "CRES sintered/mesh core housing", "type": "Safety arrestor", "status": "ESTIMATED" }, "manufacturing_process": "Welded canister + perforated element", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-SYS-COND", "name": "Torque Box Condensation Overboard Drain (Both Sides)", "function": "Vents accumulated moisture following the green Fluid Drain Path along the torque box floor", "material": { "designation": "Metallic drain mast", "type": "Condensation drain", "status": "ESTIMATED" }, "manufacturing_process": "Machined scupper / stub", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-SYS-HYD", "name": "Hydraulic, Bleed Air & Electrical Trunks", "function": "Segregated ATA 29, 36, and 24/73 services terminating at the FEMB firewall interface", "material": { "designation": "Titanium / Inconel / shielded wire", "type": "Mixed service lines", "status": "EDUCATIONAL" }, "manufacturing_process": "CNC bending, bellows welding, harnessing", "status": "EDUCATIONAL" }
+  ],
+  "materials": [
+    { "material_id": "MAT-INCONEL-718", "designation": "CRES / titanium / Inconel routing & arrestor classes", "type": "Mixed alloys", "rationale": "Exact tube alloys, diameters, and wall gauges inside the A220 pylon are proprietary.", "status": "EDUCATIONAL" }
+  ],
+  "engineering_properties": {
+    "load_types": ["Internal Pressure", "Thermal Expansion", "Vibration", "Fluid Containment"],
+    "structural_role": "Functional system umbilical & fire-zone drainage network",
+    "dimensions_note": "DOCUMENTED layout & labels from Figure 9; ESTIMATED tube routing & sizes.",
+    "mass_note": "UNKNOWN"
+  },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-FRM2", "target_name": "Torque Box Frame 2", "interface_type": "Sealed Wet Bay boundary", "description": "Forms the forward sealing wall of the Figure 9 Wet Bay.", "load_transfer": ["Fluid Containment"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-PYLON-L-FRM3", "target_name": "Torque Box Frame 3", "interface_type": "Sealed Wet Bay boundary", "description": "Forms the aft sealing wall of the Figure 9 Wet Bay.", "load_transfer": ["Fluid Containment"], "status": "DOCUMENTED" },
+    { "target_id": "SYS-FUEL", "target_name": "Fuel Distribution System", "interface_type": "System ducting", "description": "Engine Feed Fuel Line and Motive Flow Fuel Line originate at wing fuel spar.", "load_transfer": ["Pressure"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [],
+  "manufacturing": {
+    "processes": ["Tube bending", "Secondary shroud brazing", "Wet-bay fillet sealing", "Harness braiding"],
+    "joining_methods": ["Quick-disconnect couplings", "Flared T-Fitting unions", "Vibration-isolated clamps"],
+    "notes": "Segregating fuel containment (red Fuel Line Shrouds & blue Wet Bay Drain) from torque box condensation keeps flammable vapors isolated behind a dedicated Flame Arrestor."
+  },
+  "educational_content": {
+    "basic_explanation": "As shown in Figure 9, this system safely feeds fuel to the engine and makes sure any drip or rainwater escapes outside harmlessly. Fuel line joints sit inside protective sleeves called Fuel Line Shrouds, leaks between Frame 2 and Frame 3 collect in the Wet Bay, and everything flows through a T-Fitting and Flame Arrestor out the tail drain.",
+    "engineering_explanation": "Figure 9 separates two distinct drainage paths: (1) flammable-fluid containment (red Fuel Line Shrouds around the Engine Feed and Motive Flow Fuel Lines plus the sealed Frame 2–3 Wet Bay draining through a T-Fitting and inline Flame Arrestor to the Overboard Drain), and (2) non-fuel condensation following the green Fluid Drain Path along the torque box floor to both lower Torque Box Condensation Overboard Drains.",
+    "advanced_explanation": "Certification under CS-25.863 / 25.997 / 25.1187 requires drained, ventilated fire-zone isolation so single-seal fuel coupling failures cannot pool atop hot engine cases or bleed ducts. The inline Flame Arrestor quenches flame fronts via narrow metallic quenching passages (Péclet number < critical threshold), while sloped gravity drain lines prevent trapped fuel or freeze-blocked condensation.",
+    "engineering_significance": "Directly documented across A220 Figure 9 (Fuel Line, Wet Bay, and Torque Box Drainage).",
+    "manufacturing_notes": "Clean routing keeps the twin FCSB Tie Rods clear forward of FEMB while providing visual drip inspection at the Overboard Drain."
+  },
+  "drawings": [
+    { "title": "A220 Figure 9: Fuel Line, Wet Bay, and Torque Box Drainage", "figure_code": "ATA 54-50 Fig. 9", "asset_path": "/assets/aistudio/image_d0ae525c.png", "caption": "Shows Frame 2/3 Wet Bay, Engine Feed & Motive Flow Fuel Lines, Fuel Line Shroud inset, T-Fitting, Flame Arrestor, Overboard Drain, and green Fluid Drain Path.", "highlight_note": "Direct visual match." },
+    { "title": "A220 Figure 3: Pylon", "figure_code": "CS1_CS3_5440_001", "asset_path": "/assets/aistudio/image_a2762268.png", "caption": "Internal system tubes and harnesses visible inside FCSB and torque box.", "highlight_note": "Overview reference." }
+  ],
+  "references": [
+    { "id": "REF-FIG9", "title": "A220 Figure 9: Fuel Line, Wet Bay, and Torque Box Drainage", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_d0ae525c.png" },
+    { "id": "REF-FIG3", "title": "A220 Figure 3: Pylon", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_a2762268.png" }
+  ],
+  "related_systems": ["Frame 2", "Frame 3", "ATA 28 Fuel", "ATA 29 Hydraulics", "ATA 36 Pneumatic", "ATA 73 FADEC"],
+  "data_confidence": "DOCUMENTED labels & drainage topology (Figure 9); ESTIMATED routing geometry & sizes; UNKNOWN OEM alloys.",
+  "verification_status": "DOCUMENTED"
+}

@@ -1,0 +1,12 @@
+{
+  "database_version": "1.0.0",
+  "processes": [
+    { "id": "PROC-CNC-5AXIS", "name": "5-Axis CNC Machining", "category": "Subtractive", "description": "Monolithic machining of ribs, bulkheads, spar webs, and complex titanium fittings from forged billets or thick plate to eliminate fastener joints and reduce part count." },
+    { "id": "PROC-FORGING", "name": "Closed-Die Forging", "category": "Forming", "description": "Shaping heated titanium, steel, or aluminum alloys under high pressure to align grain flow along primary load paths prior to final machining." },
+    { "id": "PROC-RTI", "name": "Resin Transfer Infusion (RTI)", "category": "Composite", "description": "Dry carbon fiber preforms laid up with co-infused stringers, then infused with liquid epoxy under vacuum and cured to form large integrated wing structures." },
+    { "id": "PROC-AFP", "name": "Automated Fiber Placement (AFP)", "category": "Composite", "description": "Robotic layup of narrow pre-impregnated composite tows along optimized load paths on curved mandrels such as fuselage or nacelle skins." },
+    { "id": "PROC-SHEET-FORM", "name": "Sheet Forming & Stretch Forming", "category": "Forming", "description": "Forming metallic alloy skins, webs, and heat-shield panels over contoured dies with controlled bend radii." },
+    { "id": "PROC-NDT", "name": "Non-Destructive Inspection (NDI/NDT)", "category": "Quality", "description": "Ultrasonic C-scan, eddy current, radiographic, and fluorescent penetrant inspections validating zero critical flaws prior to assembly." },
+    { "id": "PROC-FASTENING", "name": "Precision Bolting & Interference-Fit Riveting", "category": "Joining", "description": "Joining primary structural assemblies using titanium Hi-Lok/Lockbolt fasteners, close-tolerance shear bolts, and wet-installed sealants for fatigue resistance." }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "component_id": "PROP-PYLON-L-USWEB",
+  "name": "Upper Spar Web",
+  "short_name": "Upper Spar Web",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Upper Torque Box Web", "Top Closing Skin"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Primary Structural Member",
+  "aircraft_location": "Upper closing horizontal face of the pylon torque box (FEMB to Aft Bulkhead)",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Forms the upper horizontal shear membrane closing the pylon torque box torsion cell and providing flanged access/lightening cutouts between frames.",
+    "primary_functions": ["React lateral shear flow across the top of the torque box", "Stabilize upper spar chords against lateral buckling", "Allow internal inspection and hydraulic/wiring routing access"]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-USWEB-BAY", "name": "Lightening-Hole Web Bays", "function": "Weight-optimized shear panels", "material": { "designation": "Titanium alloy class", "type": "Metallic sheet/plate", "status": "DOCUMENTED" }, "manufacturing_process": "CNC milling & hole flanging", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-USWEB-FLG", "name": "Cutout Stiffening Flanges", "function": "Restores shear buckling margin around circular cutouts", "material": { "designation": "Integral / titanium", "type": "Metallic alloy", "status": "EDUCATIONAL" }, "manufacturing_process": "Machined bead or rubber-pad hydroforming", "status": "EDUCATIONAL" }
+  ],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative class)", "type": "Titanium alloy", "rationale": "High shear-buckling efficiency and thermal stability beneath wing fuel bay.", "status": "DOCUMENTED" }],
+  "engineering_properties": {
+    "load_types": ["Shear", "Compression", "Tension", "Bending Flange Flow"],
+    "structural_role": "Closing shear web",
+    "critical_failure_modes": ["Shear buckling around cutouts", "Hole-edge fatigue"],
+    "dimensions_note": "ESTIMATED bay geometry from Figure 4.",
+    "mass_note": "UNKNOWN"
+  },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-USCHORD", "target_name": "Upper Spar Chord", "interface_type": "Fastened skin", "description": "Fastened along port and starboard upper corner angles.", "load_transfer": ["Shear", "Axial"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-PYLON-L-FIT-R1", "target_name": "Fitting R1", "interface_type": "Bolted lug", "description": "Reinforces the upper web where R1 lug transfers forward vertical load.", "load_transfer": ["Vertical", "Shear"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [],
+  "manufacturing": {
+    "processes": ["CNC pocketing", "Flanged cutout forming", "Chemical milling"],
+    "joining_methods": ["Flush titanium rivets / lockbolts"],
+    "notes": "Flanged rims around circular holes prevent premature out-of-plane buckling under diagonal tension."
+  },
+  "educational_content": {
+    "basic_explanation": "The upper spar web is the flat metal 'roof' of the pylon torque box. The round holes save weight while raised lips keep the metal stiff.",
+    "engineering_explanation": "Because the upper spar web closes the top face between the left and right side skins, it allows shear flow to circulate completely around the box cross-section. Under engine thrust and vertical lift/weight bending, the web primarily sees axial tension/compression from nose-down/up moments plus lateral shear.",
+    "advanced_explanation": "Circular cutouts interrupt shear flow lines, raising peak edge stress concentration by approximately 3–4× in pure shear. Flanged beads (or integral machined doublers) locally thicken the rim and elevate the critical shear buckling stress τ_cr = k_s · π²E / [12(1−ν²)] · (t/b)².",
+    "engineering_significance": "Directly supports the Fitting R1 wing attach reinforcement and inspection access to internal bulkheads.",
+    "manufacturing_notes": "Deburring and cold-working hole edges significantly improves fatigue crack initiation life."
+  },
+  "drawings": [{ "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "Upper Spar Web labeled across the top surface with circular flanged cutouts.", "highlight_note": "Direct visual match in Figure 4." }],
+  "references": [{ "id": "REF-FIG4", "title": "A220 54-50 Pylons — Figure 4", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }],
+  "related_systems": ["Wing Attach Fitting R1", "Upper Spar Chord"],
+  "data_confidence": "DOCUMENTED identification; ESTIMATED geometry; UNKNOWN OEM alloy thickness.",
+  "verification_status": "DOCUMENTED"
+}

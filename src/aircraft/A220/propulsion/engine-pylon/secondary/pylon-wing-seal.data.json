@@ -1,0 +1,35 @@
+{
+  "component_id": "PROP-PYLON-L-SEAL",
+  "name": "Pylon-to-Wing Seal",
+  "short_name": "Pylon-Wing Seal",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Wing Interface Aerodynamic Seal", "Upper Pylon Blade Seal"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Secondary Structures",
+  "component_type": "Aerodynamic & Environmental Seal",
+  "aircraft_location": "Upper perimeter seam between pylon aft fairing/box and wing lower skin",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 3" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L", "children": [], "depth": 3 },
+  "engineering_description": {
+    "purpose": "Flexible aerodynamic and moisture seal closing the gap between the moving/flexing wing lower surface and the upper pylon fairing edge.",
+    "primary_functions": ["Minimize interference drag at the pylon-wing junction", "Prevent rain, de-icing fluid, and debris ingress", "Accommodate wing bending deflection relative to stiff pylon"]
+  },
+  "constituent_parts": [{ "id": "PROP-PYLON-L-SEAL-STRIP", "name": "Reinforced Elastomer Blade Seal", "function": "Compliant aerodynamic gap closure", "material": { "designation": "Fabric-reinforced silicone/fluorocarbon elastomer", "type": "Engineering polymer", "status": "ESTIMATED" }, "manufacturing_process": "Extrusion & vulcanization", "status": "DOCUMENTED" }],
+  "materials": [{ "material_id": "MAT-ELASTOMER-FIRE", "designation": "Elastomer seal class", "type": "Engineering polymer", "rationale": "Flexible at −55°C cruise and resistant to Skydrol/fuel fluids.", "status": "DOCUMENTED" }],
+  "engineering_properties": { "load_types": ["Compression", "Flexure", "Aerodynamic Shear"], "structural_role": "Non-structural environmental & drag seal", "dimensions_note": "ESTIMATED from Figure 3.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "WING-L-BOX", "target_name": "Left Wing Box Structure", "interface_type": "Bonded seal", "description": "Wipes smoothly against wing lower aerodynamic surface.", "load_transfer": [], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Elastomer extrusion", "Clamp strip fabrication"], "joining_methods": ["Bolted aluminum/titanium retainer strip"], "notes": "Designed as a replaceable line-maintenance consumable." },
+  "educational_content": {
+    "basic_explanation": "This flexible rubber strip closes the seam between the top of the pylon and the bottom of the wing so air flows smoothly and rain stays out.",
+    "engineering_explanation": "Wings flex upward significantly in flight while pylons are relatively stiff; a compliant seal prevents interference drag leaks without transferring unwanted structural stress into the fairings.",
+    "advanced_explanation": "Corner-junction vortex shedding between an underwing pylon and a swept transonic wing can induce measurable cruise drag; tight aerodynamic sealing suppresses cross-flow leakage across the root pressure gradient.",
+    "engineering_significance": "Labeled along the top aft edge in A220 Figure 3.",
+    "manufacturing_notes": "Retained with quick-swap metallic clamping strips."
+  },
+  "drawings": [{ "title": "A220 Figure 3: Pylon", "figure_code": "CS1_CS3_5440_001", "asset_path": "/assets/aistudio/image_a2762268.png", "caption": "Pylon to Wing Seal labeled along upper aft ridge.", "highlight_note": "Direct visual match." }],
+  "references": [{ "id": "REF-FIG3", "title": "A220 Figure 3: Pylon", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_a2762268.png" }],
+  "related_systems": ["Heat Shield Panel", "Wing Lower Surface"],
+  "data_confidence": "DOCUMENTED label; ESTIMATED geometry & compound.",
+  "verification_status": "DOCUMENTED"
+}

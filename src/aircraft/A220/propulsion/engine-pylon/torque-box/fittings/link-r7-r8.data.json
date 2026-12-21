@@ -1,0 +1,44 @@
+{
+  "component_id": "PROP-PYLON-L-LINK-R78",
+  "name": "R7 & R8 Link Attach Points",
+  "short_name": "R7 & R8 Links",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["R8 Link Attach Point (R7 opposite)", "Aft Side/Drag Link Bosses"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Wing Attach Fittings",
+  "component_type": "Secondary / Fail-Safe Link Bosses",
+  "aircraft_location": "Port (R7) and starboard (R8) upper aft flanks of Aft Bulkhead",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Symmetric side-mounted aft link attachment bosses connecting diagonal side/drag links between the pylon Aft Bulkhead and the wing box.",
+    "primary_functions": ["Provide lateral/diagonal restraint at aft end of torque box", "Support fail-safe load redistribution"]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-LINK-R7", "name": "R7 Link Attach Point (Port)", "function": "Port lateral/drag link clevis", "material": { "designation": "Titanium alloy class", "type": "Metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Forging + CNC machining", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-LINK-R8", "name": "R8 Link Attach Point (Starboard)", "function": "Starboard lateral/drag link clevis", "material": { "designation": "Titanium alloy class", "type": "Metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Forging + CNC machining", "status": "DOCUMENTED" }
+  ],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative class)", "type": "Titanium alloy", "rationale": "Exact grade UNKNOWN.", "status": "ESTIMATED" }],
+  "engineering_properties": { "load_types": ["Axial Link Force", "Lateral Shear", "Drag"], "structural_role": "Aft diagonal link anchor", "dimensions_note": "ESTIMATED from Figure 4.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "PROP-PYLON-L-AFTBLK", "target_name": "Aft Bulkhead", "interface_type": "Pin joint", "description": "Integrated side bosses on Aft Bulkhead.", "load_transfer": ["Side", "Drag"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Closed-die forging", "Precision reaming"], "joining_methods": ["Spherical bearing links"], "notes": "Directly called out on Figure 4 as 'R8 Link Attach Point (R7 opposite)'." },
+  "educational_content": {
+    "basic_explanation": "R7 and R8 are twin round attachment hubs on the left and right sides at the back of the torque box that accept angled stabilizer links.",
+    "engineering_explanation": "Angled links keep the aft pylon centered under crosswinds, yaw maneuvers, and asymmetric engine conditions while allowing controlled thermal expansion.",
+    "advanced_explanation": "Because pin-ended links carry only axial tension or compression, their load vectors are statically clean and avoid inducing unwanted local bending moments in the aft bulkhead skin.",
+    "engineering_significance": "Completes the wing-to-pylon attachment topology documented in Figure 4.",
+    "manufacturing_notes": "Hardened steel wear sleeves allow link inspection/replacement without damaging the primary titanium bulkhead."
+  },
+  "drawings": [
+    { "title": "A220 Figure 5: Pylon-To-Wing Attachments", "figure_code": "ATA 54-50 Fig. 5", "asset_path": "/assets/aistudio/image_2a158303.png", "caption": "R7 Fitting Link and R8 Fitting Link shown directly inboard of R3 and R4 Fittings.", "highlight_note": "Direct visual match." },
+    { "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "R8 Link Attach Point (R7 opposite) labeled on the right edge of Aft Bulkhead.", "highlight_note": "Direct visual match." }
+  ],
+  "references": [
+    { "id": "REF-FIG5", "title": "A220 Figure 5: Pylon-To-Wing Attachments", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_2a158303.png" },
+    { "id": "REF-FIG4", "title": "A220 Figure 4: Pylon Torque Box", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }
+  ],
+  "related_systems": ["Aft Bulkhead", "Fittings R3 & R4", "Fitting R2"],
+  "data_confidence": "DOCUMENTED labels (Figs. 4 & 5); ESTIMATED geometry.",
+  "verification_status": "DOCUMENTED"
+}

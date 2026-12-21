@@ -1,0 +1,41 @@
+{
+  "component_id": "PROP-PYLON-L-FRM3",
+  "name": "Torque Box Frame 3",
+  "short_name": "Frame 3",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Internal Rib 3", "Wing Interface Transition Frame"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Internal Structural Frame",
+  "aircraft_location": "Mid-box station directly adjacent to Fitting R1 load-introduction bay",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Deep internal frame supporting the torque box transition beneath Wing Attach Fitting R1 and forward of the Mid Bulkhead Fitting.",
+    "primary_functions": ["React vertical kick loads beneath R1 upper fitting zone", "Stabilize deep side skins near maximum box bending depth", "Frame internal hydraulic/wiring pass-through"]
+  },
+  "constituent_parts": [{ "id": "PROP-PYLON-L-FRM3-WEB", "name": "Deep Machined Frame Ring", "function": "Cross-section stability & kick-load path", "material": { "designation": "Titanium alloy class (representative)", "type": "Metallic alloy", "status": "UNKNOWN" }, "manufacturing_process": "CNC machined", "status": "DOCUMENTED" }],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Titanium alloy class (representative)", "type": "Titanium alloy", "rationale": "Exact grade UNKNOWN.", "status": "ESTIMATED" }],
+  "engineering_properties": { "load_types": ["Shear", "Bending", "Kick Loads"], "structural_role": "Deep stabilizing frame", "dimensions_note": "ESTIMATED from Figure 4.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "PROP-PYLON-L-FIT-R1", "target_name": "Fitting R1", "interface_type": "Structural frame", "description": "Shares upper chord vertical kick loads.", "load_transfer": ["Vertical"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["5-axis CNC machining"], "joining_methods": ["Perimeter lockbolts"], "notes": "Slightly heavier flange than Frames 1–2 due to proximity to Fitting R1." },
+  "educational_content": {
+    "basic_explanation": "Frame 3 sits where the pylon torque box is getting deep and strong, right beneath the forward wing attach fitting (R1).",
+    "engineering_explanation": "Whenever a sloped upper spar or concentrated wing lug changes load direction, a transverse frame is required to react the resulting vertical 'kick' component into the side skins.",
+    "advanced_explanation": "Kick load F_kick = F_axial · sin(Δθ) is resolved directly into frame shear flow, preventing peel tension at the upper spar web fastener line.",
+    "engineering_significance": "Transitions loads smoothly toward the wing front spar plane.",
+    "manufacturing_notes": "Corner radii sized to clear internal system harness bend radii."
+  },
+  "drawings": [
+    { "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "Frame 3 directly forward of the Mid Bulkhead Fitting.", "highlight_note": "Direct visual match." },
+    { "title": "A220 Figure 9: Fuel Line, Wet Bay, and Torque Box Drainage", "figure_code": "ATA 54-50 Fig. 9", "asset_path": "/assets/aistudio/image_d0ae525c.png", "caption": "Frame 3 closes the aft end of the sealed Wet Bay above the Wet Bay Drain.", "highlight_note": "Wet Bay reference." }
+  ],
+  "references": [
+    { "id": "REF-FIG4", "title": "A220 Figure 4: Pylon Torque Box", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" },
+    { "id": "REF-FIG9", "title": "A220 Figure 9: Fuel Line, Wet Bay, and Torque Box Drainage", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_d0ae525c.png" }
+  ],
+  "related_systems": ["Fitting R1", "Mid Bulkhead Fitting", "Wet Bay", "System Interfaces"],
+  "data_confidence": "DOCUMENTED label; ESTIMATED geometry.",
+  "verification_status": "DOCUMENTED"
+}

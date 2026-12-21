@@ -1,0 +1,35 @@
+{
+  "component_id": "PROP-PYLON-L-FIRESD",
+  "name": "Fire Seal Depressor",
+  "short_name": "Fire Seal Depressor",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Lower Pylon Fire Barrier Blade", "Cowling Fire Seal Contact Strip"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Secondary Structures",
+  "component_type": "Fire-Zone Sealing Element",
+  "aircraft_location": "Lower forward-mid belly of pylon beneath Lower Spar Web",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 3" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L", "children": [], "depth": 3 },
+  "engineering_description": {
+    "purpose": "Fireproof lower contact barrier strip that compresses against nacelle/cowl fire seals to isolate designated engine fire zones and contain fire-extinguishing agent concentration.",
+    "primary_functions": ["Maintain continuous fire barrier when cowls are latched", "Prevent flammable vapor migration into pylon interior", "Retain fire-suppression agent inside engine compartment"]
+  },
+  "constituent_parts": [{ "id": "PROP-PYLON-L-FIRESD-BLADE", "name": "Metallic Depressor & Elastomer Seal", "function": "Fire-zone compression interface", "material": { "designation": "CRES/Ti backing + fire-rated elastomer", "type": "Composite seal assembly", "status": "ESTIMATED" }, "manufacturing_process": "Sheet forming + compression molding", "status": "DOCUMENTED" }],
+  "materials": [{ "material_id": "MAT-ELASTOMER-FIRE", "designation": "Fire-resistant silicone/fluorocarbon seal", "type": "Engineering polymer", "rationale": "Withstands FAA/CS fire-barrier testing (e.g., 15-min flame criteria).", "status": "DOCUMENTED" }],
+  "engineering_properties": { "load_types": ["Seal Compression", "Differential Fire-Zone Pressure", "Thermal"], "structural_role": "Fire barrier interface", "dimensions_note": "ESTIMATED from Figure 3.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "PROP-PYLON-L-LSWEB", "target_name": "Lower Spar Web", "interface_type": "Thermal shield mount", "description": "Fastened along lower torque box belly.", "load_transfer": ["Pressure"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Sheet forming", "Elastomer extrusion/molding"], "joining_methods": ["Fireproof retainers & rivets"], "notes": "Must retain sealing compression across engine thermal growth." },
+  "educational_content": {
+    "basic_explanation": "This strip presses tightly against the engine cowling doors when they close, forming a fireproof gasket so an engine fire cannot climb up into the pylon or wing.",
+    "engineering_explanation": "Under CS-25 Subpart E fire protection rules, engine compartments are segmented into sealed fire zones so Halon/clean-agent extinguishing gas stays concentrated long enough to extinguish flames.",
+    "advanced_explanation": "Fire-zone seals must pass 2,000°F (1,093°C) flame-impingement certification for 15 minutes without allowing flame burn-through into fuel-bearing pylon cavities.",
+    "engineering_significance": "Labeled explicitly under the forward-mid torque box in A220 Figure 3.",
+    "manufacturing_notes": "Inspected during cowling maintenance for compression set, tears, or fluid degradation."
+  },
+  "drawings": [{ "title": "A220 Figure 3: Pylon", "figure_code": "CS1_CS3_5440_001", "asset_path": "/assets/aistudio/image_a2762268.png", "caption": "Fire Seal Depressor labeled beneath forward torque box.", "highlight_note": "Direct visual match." }],
+  "references": [{ "id": "REF-FIG3", "title": "A220 Figure 3: Pylon", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_a2762268.png" }],
+  "related_systems": ["ATA 26 Fire Protection", "Lower Spar Web"],
+  "data_confidence": "DOCUMENTED label; ESTIMATED geometry & elastomer formulation.",
+  "verification_status": "DOCUMENTED"
+}

@@ -1,0 +1,13 @@
+{
+  "index_version": "1.0.0",
+  "aircraft": [
+    {
+      "aircraft_id": "A220",
+      "manufacturer": "Airbus",
+      "family": "A220 Reference Platform",
+      "manifest_path": "src/aircraft/A220/aircraft.manifest.json",
+      "status": "Active Reference Prototype",
+      "notes": "Initial digital twin architecture focusing on full transparent airframe structure and deep-dive ATA 54-50 Engine Pylon assembly based on Figures 3 and 4."
+    }
+  ]
+}

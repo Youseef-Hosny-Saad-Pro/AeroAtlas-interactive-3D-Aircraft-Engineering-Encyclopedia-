@@ -1,0 +1,35 @@
+{
+  "component_id": "PROP-PYLON-L-MIDBF",
+  "name": "Mid Bulkhead Fitting",
+  "short_name": "Mid Bulkhead",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Center Bulkhead Fitting", "Mid-Box Thrust/Shear Frame"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Machined Structural Fitting",
+  "aircraft_location": "Mid-aft station of pylon torque box between Frame 3 and AEMB",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Reinforced mid-box bulkhead fitting redistributing localized wing attach and lower engine mount side-reactions across the full depth of the torque box.",
+    "primary_functions": ["Provide reinforced transverse load path between R1 and AEMB zones", "Anchor side fitting attachment point", "Maintain heavy shear stiffness in the deepest bay"]
+  },
+  "constituent_parts": [{ "id": "PROP-PYLON-L-MIDBF-BODY", "name": "Forged Mid Bulkhead & Side Boss", "function": "Load redistribution & clevis interface", "material": { "designation": "Titanium alloy class", "type": "Metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Forging + 5-axis CNC", "status": "DOCUMENTED" }],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative class)", "type": "Titanium alloy", "rationale": "High stiffness-to-weight under concentrated fitting reactions.", "status": "ESTIMATED" }],
+  "engineering_properties": { "load_types": ["Shear", "Bending", "Torsion", "Bearing"], "structural_role": "Reinforced intermediate bulkhead", "dimensions_note": "ESTIMATED from Figure 4.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "PROP-PYLON-L-AEMB", "target_name": "Aft Engine Mount Bulkhead (AEMB)", "interface_type": "Fastened skin", "description": "Linked longitudinally via side skins and upper/lower spar webs.", "load_transfer": ["Shear", "Bending"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Closed-die forging", "5-axis CNC machining"], "joining_methods": ["Shear bolts & flange fasteners"], "notes": "Positioned specifically where box depth peaks in Figure 4." },
+  "educational_content": {
+    "basic_explanation": "The Mid Bulkhead Fitting is an extra-strong cross-plate right in the middle of the torque box, bridging between the front half and the heavy rear engine mount.",
+    "engineering_explanation": "Unlike the lighter Frames 1–3, this bulkhead carries machined fitting bosses and thicker webs to transfer concentrated loads smoothly across the widest torque box cross-section.",
+    "advanced_explanation": "Prevents local web crippling and limits transverse shear lag ahead of the AEMB/AEMF load introduction plane.",
+    "engineering_significance": "Provides redundancy and stiffness in the transition bay between R1 and R3/R4.",
+    "manufacturing_notes": "Monolithic CNC pocketing maintains tight positional tolerances relative to wing attach jigs."
+  },
+  "drawings": [{ "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "Mid Bulkhead Fitting labeled between Frame 3 and AEMB.", "highlight_note": "Direct visual match." }],
+  "references": [{ "id": "REF-FIG4", "title": "A220 Figure 4: Pylon Torque Box", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }],
+  "related_systems": ["Frame 3", "AEMB", "Lower Spar Web"],
+  "data_confidence": "DOCUMENTED label; ESTIMATED geometry.",
+  "verification_status": "DOCUMENTED"
+}

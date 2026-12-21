@@ -1,0 +1,53 @@
+{
+  "component_id": "PROP-PYLON-L-AEMF",
+  "name": "Aft Engine Mount Fitting (AEMF)",
+  "short_name": "AEMF",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Rear Core Mount Fitting", "Aft Engine Suspension Saddle"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Engine Mounts",
+  "component_type": "Primary Forged Mount Fitting",
+  "aircraft_location": "Underside of pylon torque box directly beneath AEMB",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figures 3 & 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L", "children": [], "depth": 3 },
+  "engineering_description": {
+    "purpose": "Forged high-temperature clevis fitting bolted beneath the AEMB that suspends the aft engine core frame and absorbs thrust/torque reaction and thermal growth.",
+    "primary_functions": ["Suspend aft engine core mass", "React asymmetric torque & thrust shear", "Allow radial/axial thermal expansion of hot engine casing"]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-AEMF-GRID", "name": "Pocketed Forged Block & Shear Pins", "function": "High-stiffness waffle-pocketed aft engine mount interface", "material": { "designation": "Titanium / nickel superalloy class", "type": "High-temp metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Closed-die forging + 5-axis CNC", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-AEMF-HW", "name": "Engine Mount Hardware (4x) — Hardware D", "function": "Four corner tension bolts securing the aft engine mount yoke", "material": { "designation": "High-temp alloy / Inconel / CRES class", "type": "High-temp fastener", "status": "ESTIMATED" }, "manufacturing_process": "Precision forging, rolled threads, NDT", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-AEMF-PC", "name": "Precooler Rod Attach Points", "function": "Twin upper forward clevis ears anchoring pneumatic precooler support rods", "material": { "designation": "Titanium alloy class", "type": "Integral forged lug", "status": "DOCUMENTED" }, "manufacturing_process": "Integral forging + CNC", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-AEMF-GSE", "name": "Engine GSE Attach Lugs", "function": "Hoist lugs for Ground Support Equipment engine installation/removal", "material": { "designation": "Titanium alloy class", "type": "Integral forged lug", "status": "DOCUMENTED" }, "manufacturing_process": "Integral forging + CNC", "status": "DOCUMENTED" }
+  ],
+  "materials": [
+    { "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative class)", "type": "Titanium alloy", "rationale": "Exact A220 rear mount alloy (titanium vs Inconel) requires OEM confirmation.", "status": "ESTIMATED" },
+    { "material_id": "MAT-INCONEL-718", "designation": "Inconel 718 (alternative hot-mount class)", "type": "Nickel superalloy", "rationale": "Frequently used in high-heat turbine mount links/bolts.", "status": "ESTIMATED" }
+  ],
+  "engineering_properties": { "load_types": ["Thrust", "Vertical Shear", "Roll Torque", "Thermal Expansion", "Bearing"], "structural_role": "Primary engine-to-pylon rear mount", "dimensions_note": "ESTIMATED from Figures 3, 4 & 6.", "mass_note": "UNKNOWN" },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-AEMB", "target_name": "AEMB", "interface_type": "Bolted lug", "description": "Bolted with high-strength shear bolts to AEMB bottom pad.", "load_transfer": ["Thrust", "Vertical", "Torque"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-ENG-L-CORE", "target_name": "Left Engine Core & Exhaust", "interface_type": "4x tension bolts + shear pins", "description": "Rear turbine exhaust frame mount yoke clamps up against AEMF pocketed underside via 4x corner bolts (Detail D).", "load_transfer": ["Vertical", "Side", "Torque"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [{ "from_id": "PROP-ENG-L-CORE", "to_id": "PROP-PYLON-L-AEMB", "load_type": "Thrust", "description": "Rear engine core loads pass vertically into AEMB.", "status": "EDUCATIONAL", "points": [[-5.6, -1.68, 0.43], [-5.6, -1.25, 0.43]] }],
+  "manufacturing": { "processes": ["Closed-die forging", "5-axis pocket CNC machining", "Shot peening"], "joining_methods": ["4x primary high-temperature tension bolts (Detail D) + shear pins"], "notes": "Designed with deep underside lightening pockets and dedicated GSE hoist lugs for shop engine changes." },
+  "educational_content": {
+    "basic_explanation": "AEMF stands for Aft Engine Mount Fitting. It is the heavy sculpted metal block hanging underneath the torque box that bolts to the back of the jet engine with four corner bolts while also holding precooler rods and engine-hoist lugs.",
+    "engineering_explanation": "As illustrated in Figure 6 (Details B & D), the AEMF uses a waffle-pocketed forged grid to maximize bending stiffness per kilogram right next to the hot engine core. Four vertical corner bolts clamp the engine yoke cleanly while pinned links absorb radial thermal growth.",
+    "advanced_explanation": "Because the aft engine case grows radially by several millimeters between idle and takeoff power, spherical-bearing mount links accommodate radial displacement while maintaining rigid vertical/torque restraint. Deep CNC pockets maintain thin shear-resistant webs separated by thick tension-stiff flange ribs.",
+    "engineering_significance": "Labeled prominently in A220 Figures 3, 4, and 6 (Details B & D).",
+    "manufacturing_notes": "Close-tolerance bolt patterns ensure fail-safe load sharing across all four corner tension bolts."
+  },
+  "drawings": [
+    { "title": "A220 Figure 6: Engine Mounts", "figure_code": "ATA 54-50 Fig. 6 (B & D)", "asset_path": "/assets/aistudio/image_294a6a10.png", "caption": "AEMF pocketed block showing Precooler Rod Attach Points, Engine GSE Attach Lugs, and 4x Engine Mount Hardware bolts.", "highlight_note": "Direct visual match." },
+    { "title": "A220 Figure 3: Pylon", "figure_code": "CS1_CS3_5440_001", "asset_path": "/assets/aistudio/image_a2762268.png", "caption": "AEMF protruding downward beneath Torque Box Side Skin.", "highlight_note": "Direct visual match." },
+    { "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "AEMF directly below AEMB.", "highlight_note": "Direct visual match." }
+  ],
+  "references": [
+    { "id": "REF-FIG6", "title": "A220 Figure 6: Engine Mounts", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_294a6a10.png" },
+    { "id": "REF-FIG3", "title": "A220 Figure 3 & Figure 4", "source": "User-supplied illustrations", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_a2762268.png" }
+  ],
+  "related_systems": ["AEMB", "FEMB", "Engine Core"],
+  "data_confidence": "DOCUMENTED naming and mount hardware topology (Figs. 3, 4 & 6); ESTIMATED dimensions & alloy.",
+  "verification_status": "DOCUMENTED"
+}

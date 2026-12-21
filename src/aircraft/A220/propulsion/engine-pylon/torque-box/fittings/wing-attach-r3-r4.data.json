@@ -1,0 +1,47 @@
+{
+  "component_id": "PROP-PYLON-L-FIT-R34",
+  "name": "Wing Attach Fittings R3 & R4",
+  "short_name": "Fittings R3 & R4",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Aft Upper Wing Attach Lugs", "Twin Upper Clevis Fittings"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Wing Attach Fittings",
+  "component_type": "Primary Forged Twin Lug Pair",
+  "aircraft_location": "Port and starboard upper aft shoulders of torque box above AEMB",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figures 3 & 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Symmetric pair of forged upper wing-attach clevis lugs reacting vertical rear engine loads, roll torque couples, and aft pitching moment reactions directly into the wing box.",
+    "primary_functions": ["React engine roll torque as an opposing push-pull pair", "Transmit aft vertical shear directly from AEMB into wing box", "Complete primary vertical support plane with Fitting R1"]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-FIT-R3", "name": "Fitting R3 (Port Upper Lug)", "function": "Port rear vertical & roll reaction", "material": { "designation": "Titanium alloy class", "type": "Metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Closed-die forging + CNC", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FIT-R4", "name": "Fitting R4 (Starboard Upper Lug)", "function": "Starboard rear vertical & roll reaction", "material": { "designation": "Titanium alloy class", "type": "Metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Closed-die forging + CNC", "status": "DOCUMENTED" }
+  ],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative class)", "type": "Titanium alloy", "rationale": "High fatigue endurance and CFRP compatibility.", "status": "DOCUMENTED" }],
+  "engineering_properties": { "load_types": ["Vertical Shear", "Roll Couple", "Pitch Couple", "Bearing"], "structural_role": "Primary aft upper wing attach pair", "dimensions_note": "ESTIMATED from Figure 4.", "mass_note": "UNKNOWN" },
+  "connections": [
+    { "target_id": "WING-L-BOX", "target_name": "Left Wing Box Structure", "interface_type": "Pin joint", "description": "Pinned directly to aft underwing attach brackets.", "load_transfer": ["Vertical", "Torsion"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-PYLON-L-AEMB", "target_name": "AEMB", "interface_type": "Structural bulkhead", "description": "Mounted directly above AEMB vertical column.", "load_transfer": ["Vertical", "Torque"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [{ "from_id": "PROP-PYLON-L-FIT-R34", "to_id": "WING-L-BOX", "load_type": "Vertical", "description": "Twin rear vertical reaction into Left Wing Box.", "status": "EDUCATIONAL", "points": [[-5.6, -0.10, 0.37], [-5.6, 0.15, 0.37]] }],
+  "manufacturing": { "processes": ["Closed-die forging", "5-axis CNC machining", "Shot peening"], "joining_methods": ["Precision shear pins & spherical bearings"], "notes": "Pair spacing provides the lever arm reacting asymmetric fan/engine torque." },
+  "educational_content": {
+    "basic_explanation": "Fittings R3 and R4 are the twin rear metal ears on top of the pylon that bolt to the wing side-by-side.",
+    "engineering_explanation": "By spacing R3 and R4 apart left-to-right, the pylon gains a strong lever arm to stop the engine from rolling side-to-side under propeller/fan reaction torque.",
+    "advanced_explanation": "Together with forward lug R1, the three-point triangle (R1–R3–R4) defines a clear vertical support plane that limits indeterminate thermal restraint.",
+    "engineering_significance": "Directly paired above the AEMB/AEMF load column.",
+    "manufacturing_notes": "Matched line-boring ensures simultaneous pin contact without shimming stress."
+  },
+  "drawings": [
+    { "title": "A220 Figure 5: Pylon-To-Wing Attachments", "figure_code": "ATA 54-50 Fig. 5", "asset_path": "/assets/aistudio/image_2a158303.png", "caption": "R3 Fitting and R4 Fitting shown with their outboard/inboard Fuse Pins.", "highlight_note": "Direct visual match." },
+    { "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "Fittings R3 and R4 labeled at the aft upper corners.", "highlight_note": "Direct visual match." }
+  ],
+  "references": [
+    { "id": "REF-FIG5", "title": "A220 Figure 5: Pylon-To-Wing Attachments", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_2a158303.png" },
+    { "id": "REF-FIG4", "title": "A220 Figure 4: Pylon Torque Box", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }
+  ],
+  "related_systems": ["AEMB", "Fitting R1", "R7 & R8 Links", "Left Wing Box"],
+  "data_confidence": "DOCUMENTED naming and Fuse Pin callouts (Figs. 4 & 5); ESTIMATED geometry.",
+  "verification_status": "DOCUMENTED"
+}

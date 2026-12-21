@@ -1,0 +1,41 @@
+{
+  "component_id": "PROP-PYLON-L-FRM2",
+  "name": "Torque Box Frame 2",
+  "short_name": "Frame 2",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Internal Rib 2", "Central Forward Frame"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Internal Structural Frame",
+  "aircraft_location": "Forward-central bay of pylon torque box between Frame 1 and Frame 3",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Second transverse stabilizing frame maintaining torsion cell geometry beneath the forward fairing arch.",
+    "primary_functions": ["Stabilize skins and upper/lower spar webs", "Support internal fairing arch shear ties", "Preserve cross-section under bending-torsion coupling"]
+  },
+  "constituent_parts": [{ "id": "PROP-PYLON-L-FRM2-WEB", "name": "Lightened Frame Web", "function": "Transverse shear & stability ring", "material": { "designation": "Titanium alloy class (representative)", "type": "Metallic alloy", "status": "UNKNOWN" }, "manufacturing_process": "CNC machined from plate", "status": "DOCUMENTED" }],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Titanium alloy class (representative)", "type": "Titanium alloy", "rationale": "Exact grade UNKNOWN.", "status": "ESTIMATED" }],
+  "engineering_properties": { "load_types": ["In-plane Shear", "Stabilization"], "structural_role": "Transverse frame", "dimensions_note": "ESTIMATED from Figure 4.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "PROP-PYLON-L-FFAS", "target_name": "Forward Fairing Attach Structure", "interface_type": "Structural frame", "description": "Fairing arch ribs align near Frames 1–3.", "load_transfer": ["Aerodynamic"], "status": "EDUCATIONAL" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["CNC machining"], "joining_methods": ["Perimeter fastening"], "notes": "Designed with generous lightening apertures." },
+  "educational_content": {
+    "basic_explanation": "Frame 2 is the second internal rib stiffening the pylon torque box as it deepens toward the wing.",
+    "engineering_explanation": "Evenly spaced internal frames prevent panel buckling and divide the torque box into inspectable structural bays.",
+    "advanced_explanation": "Maintains zero warping distortion assumption for closed-cell Bredt-Batho analysis across the tapered cross-section.",
+    "engineering_significance": "Labeled explicitly in A220 Figure 4.",
+    "manufacturing_notes": "Integral flanges replace separate riveted angle clips where cost-effective."
+  },
+  "drawings": [
+    { "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "Frame 2 between Frame 1 and Frame 3.", "highlight_note": "Direct reference match." },
+    { "title": "A220 Figure 9: Fuel Line, Wet Bay, and Torque Box Drainage", "figure_code": "ATA 54-50 Fig. 9", "asset_path": "/assets/aistudio/image_d0ae525c.png", "caption": "Frame 2 forms the forward boundary of the sealed Wet Bay.", "highlight_note": "Wet Bay reference." }
+  ],
+  "references": [
+    { "id": "REF-FIG4", "title": "A220 Figure 4: Pylon Torque Box", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" },
+    { "id": "REF-FIG9", "title": "A220 Figure 9: Fuel Line, Wet Bay, and Torque Box Drainage", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_d0ae525c.png" }
+  ],
+  "related_systems": ["Frame 1", "Frame 3", "Wet Bay", "System Interfaces"],
+  "data_confidence": "DOCUMENTED label; ESTIMATED geometry.",
+  "verification_status": "DOCUMENTED"
+}

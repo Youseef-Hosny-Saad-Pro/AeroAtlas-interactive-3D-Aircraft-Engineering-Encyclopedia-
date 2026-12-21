@@ -1,0 +1,49 @@
+{
+  "component_id": "PROP-PYLON-L-FIT-R1",
+  "name": "Wing Attach Fitting R1",
+  "short_name": "Fitting R1",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Forward Upper Wing Attach Fitting", "R1 Clevis Lug"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Wing Attach Fittings",
+  "component_type": "Primary Forged Lug Fitting",
+  "aircraft_location": "Upper forward-mid face of pylon torque box mating with wing front spar interface",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figures 3 & 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Forward primary upper pylon-to-wing clevis lug transmitting vertical lift/weight reactions, pitch-moment couples, and side shear into the wing box.",
+    "primary_functions": ["React forward pylon-to-wing vertical & pitching moment loads", "Accommodate pin-joint alignment via spherical bearing bushing", "Provide fail-safe bolted base pad on upper spar web"]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-FIT-R1-PAD", "name": "R1 Fitting (Deck Pad & Forward Lug)", "function": "Primary upper torque box anchor for the forward articulated link", "material": { "designation": "Titanium alloy class (representative Ti-6Al-4V)", "type": "Metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Closed-die forging + 5-axis CNC", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FIT-R1-LINK", "name": "R1 Fitting Link (Dogbone Strut)", "function": "Articulated axial/vertical link transferring forward loads between pylon and wing", "material": { "designation": "Titanium alloy class (representative Ti-6Al-4V)", "type": "Metallic forging", "status": "DOCUMENTED" }, "manufacturing_process": "Closed-die forging + 5-axis CNC", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FIT-R1-FUSE", "name": "Forward Fuse Pin", "function": "Engineered shear pin providing controlled breakaway protection under extreme overload", "material": { "designation": "Precipitation-hardened / CRES steel class", "type": "Steel alloy", "status": "ESTIMATED" }, "manufacturing_process": "Precision grinding & heat treatment", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FIT-R1-NONFUSE", "name": "Aft Non-Fuse Pin & Bushing", "function": "High-margin primary pivot connecting R1 Fitting Link to the wing bracket", "material": { "designation": "Precipitation-hardened / CRES steel class", "type": "Steel alloy", "status": "ESTIMATED" }, "manufacturing_process": "Precision grinding & heat treatment", "status": "DOCUMENTED" }
+  ],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative class)", "type": "Titanium alloy", "rationale": "Galvanically compatible with CFRP wing attach fittings and superior fatigue margin.", "status": "DOCUMENTED" }],
+  "engineering_properties": { "load_types": ["Vertical Tension/Compression", "Side Shear", "Pitch Couple", "Bearing"], "structural_role": "Primary wing attach fitting & articulated link", "critical_failure_modes": ["Lug net-section tension", "Shear-out tear", "Fuse pin calibrated overload shear", "Fretting fatigue at bore"], "dimensions_note": "ESTIMATED proportions matching Figures 4 & 5.", "mass_note": "UNKNOWN" },
+  "connections": [
+    { "target_id": "WING-L-BOX", "target_name": "Left Wing Box Structure", "interface_type": "Pin joint (Non-Fuse Pin)", "description": "R1 Fitting Link pins directly to the underwing forward pylon attach fitting.", "load_transfer": ["Vertical", "Side"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-PYLON-L-USWEB", "target_name": "Upper Spar Web", "interface_type": "Bolted lug", "description": "Broad base pad spreads bearing pressure across upper spar web.", "load_transfer": ["Vertical", "Shear"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [{ "from_id": "PROP-PYLON-L-FIT-R1", "to_id": "WING-L-BOX", "load_type": "Vertical", "description": "Primary forward vertical reaction via R1 Fitting Link into Left Wing Front Spar.", "status": "EDUCATIONAL", "points": [[-5.6, -0.35, 1.23], [-5.6, -0.05, 1.23]] }],
+  "manufacturing": { "processes": ["Closed-die forging", "5-axis CNC machining", "Shot peening", "Press-fit bushing installation"], "joining_methods": ["Calibrated Fuse Pin (pylon-side) & Non-Fuse Pin (wing-side) + perimeter base bolts"], "notes": "Designed for quick pylon/wing mate alignment and controlled overload release." },
+  "educational_content": {
+    "basic_explanation": "Fitting R1 anchors a short forged metal link arm on top of the pylon. One end connects with a calibrated 'fuse pin' designed to release cleanly in a severe crash, while the other connects to the wing with a non-fuse pivot pin.",
+    "engineering_explanation": "In a statically determinate pylon-to-wing mount arrangement, the forward R1 Fitting Link pairs with aft lugs (R3/R4) to react engine thrust pitching moments as an opposing push-pull force couple while minimizing parasitic bending from thermal or wing-flex deflections.",
+    "advanced_explanation": "Fuse pins are machined with controlled hollow wall thickness or shear grooves calibrated strictly between ultimate flight load and wing primary structure failure load, preventing wing fuel tank rupture during extreme gear-up or uncontained impact events. Lug efficiency factors (K_br, K_t) depend strongly on e/D and w/D.",
+    "engineering_significance": "One of the most safety-critical single-point interfaces on a commercial airliner.",
+    "manufacturing_notes": "Requires 100% volumetric ultrasonic NDT, strict hollow fuse-pin concentricity checks, and tight CMM tolerances."
+  },
+  "drawings": [
+    { "title": "A220 Figure 5: Pylon-To-Wing Attachments", "figure_code": "ATA 54-50 Fig. 5", "asset_path": "/assets/aistudio/image_2a158303.png", "caption": "R1 Fitting, R1 Fitting Link, forward Fuse Pin, and aft Non-Fuse Pin.", "highlight_note": "Direct visual match." },
+    { "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "Fitting R1 prominently shown protruding from the upper spar web.", "highlight_note": "Direct visual match." }
+  ],
+  "references": [
+    { "id": "REF-FIG5", "title": "A220 Figure 5: Pylon-To-Wing Attachments", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_2a158303.png" },
+    { "id": "REF-FIG4", "title": "A220 Figure 4: Pylon Torque Box", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }
+  ],
+  "related_systems": ["Fittings R3 & R4", "Left Wing Box"],
+  "data_confidence": "DOCUMENTED naming, pin classification, and topology (Figs. 4 & 5); ESTIMATED dimensions & exact alloy temper.",
+  "verification_status": "DOCUMENTED"
+}

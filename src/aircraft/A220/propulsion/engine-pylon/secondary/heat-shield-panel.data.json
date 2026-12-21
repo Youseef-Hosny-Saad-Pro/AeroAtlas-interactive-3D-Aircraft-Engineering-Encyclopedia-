@@ -1,0 +1,38 @@
+{
+  "component_id": "PROP-PYLON-L-HEATSHIELD",
+  "name": "Heat Shield Panel",
+  "short_name": "Heat Shield",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Aft Pylon Heat Shield", "Exhaust Thermal Barrier Panel"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Secondary Structures",
+  "component_type": "Thermal Protection Assembly",
+  "aircraft_location": "Aft tapered section of pylon directly above engine exhaust plume and beneath wing trailing edge",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 3" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L", "children": [], "depth": 3 },
+  "engineering_description": {
+    "purpose": "Ribbed heat-resistant aft pylon structure shielding the rear torque box, wing trailing-edge flaps, and internal wiring from radiant and convective turbine exhaust heat.",
+    "primary_functions": ["Reflect and block exhaust radiant heat", "Maintain aerodynamic closure aft of torque box", "Prevent overheating of wing composite lower skin and flap tracks"]
+  },
+  "constituent_parts": [{ "id": "PROP-PYLON-L-HS-SKIN", "name": "Ribbed Thermal Shield & Lower Trough", "function": "Radiant heat barrier", "material": { "designation": "Titanium / Inconel sheet class", "type": "Heat-resistant alloy", "status": "ESTIMATED" }, "manufacturing_process": "Sheet forming & stiffener riveting", "status": "DOCUMENTED" }],
+  "materials": [
+    { "material_id": "MAT-INCONEL-718", "designation": "Inconel / stainless thermal shield class", "type": "Nickel superalloy", "rationale": "High oxidation resistance under sustained exhaust plume temperature.", "status": "ESTIMATED" },
+    { "material_id": "MAT-THERMAL-INSUL", "designation": "Metallic-foil thermal blanket backing (typical)", "type": "Thermal insulation", "rationale": "Reduces conductive soak to adjacent wing structure.", "status": "EDUCATIONAL" }
+  ],
+  "engineering_properties": { "load_types": ["Thermal Expansion", "Acoustic Fatigue", "Aerodynamic Pressure"], "structural_role": "Thermal shield & aft fairing substructure", "dimensions_note": "ESTIMATED from Figure 3.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "PROP-PYLON-L-AFTBLK", "target_name": "Aft Bulkhead", "interface_type": "Thermal shield mount", "description": "Attaches forward to Aft Bulkhead with slotted thermal expansion holes.", "load_transfer": ["Thermal", "Aerodynamic"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Sheet forming", "Laser cutting", "Spot/seam welding"], "joining_methods": ["Slotted thermal-expansion brackets & stainless fasteners"], "notes": "Figure 3 notes: '(heat shield fairing removed for clarity)' exposing the vertical stiffener ribs." },
+  "educational_content": {
+    "basic_explanation": "The heat shield is the swept metal tail of the pylon that sits right above the super-hot jet exhaust, keeping that heat from damaging the wing above.",
+    "engineering_explanation": "External vertical stiffener ribs add acoustic-fatigue stiffness against high-decibel jet shear-layer pressure fluctuations without excessive sheet weight.",
+    "advanced_explanation": "Slotted fastener holes permit free axial growth ΔL = α·L·ΔT during rapid engine spool-up from cold soak (−55°C cruise ambient) to hot reverse-thrust plume conditions, avoiding thermal buckling.",
+    "engineering_significance": "Protects CFRP wing trailing-edge structure whose epoxy matrix has much lower temperature limits than metal.",
+    "manufacturing_notes": "Typically inspectable externally after overheat or tailpipe fire indications."
+  },
+  "drawings": [{ "title": "A220 Figure 3: Pylon", "figure_code": "CS1_CS3_5440_001", "asset_path": "/assets/aistudio/image_a2762268.png", "caption": "Heat Shield Panel with vertical ribs exposed aft of torque box.", "highlight_note": "Direct visual match." }],
+  "references": [{ "id": "REF-FIG3", "title": "A220 Figure 3: Pylon", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_a2762268.png" }],
+  "related_systems": ["Pylon-to-Wing Seal", "Aft Bulkhead"],
+  "data_confidence": "DOCUMENTED label; ESTIMATED alloy & geometry.",
+  "verification_status": "DOCUMENTED"
+}

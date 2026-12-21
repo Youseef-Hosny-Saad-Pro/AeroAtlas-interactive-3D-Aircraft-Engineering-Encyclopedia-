@@ -1,0 +1,35 @@
+{
+  "component_id": "PROP-PYLON-L-FFAS",
+  "name": "Forward Fairing Attach Structure",
+  "short_name": "Forward Fairing Frame",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Forward Aerodynamic Fairing Support Frame", "Pylon Upper Arch Structure"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Secondary Structures",
+  "component_type": "Secondary Structural Subassembly",
+  "aircraft_location": "Upper forward crown of pylon ahead of wing leading edge",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 3" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L", "children": [], "depth": 3 },
+  "engineering_description": {
+    "purpose": "Lightweight arched hoop-and-stringer frame supporting the streamlined upper forward pylon aerodynamic fairing while clearing internal fuel, hydraulic, and pneumatic manifolds.",
+    "primary_functions": ["Support aerodynamic fairing panels against airloads", "Maintain smooth airflow transition from engine crown to wing leading edge", "Provide generous routing volume for pylon systems"]
+  },
+  "constituent_parts": [{ "id": "PROP-PYLON-L-FFAS-ARCH", "name": "Curved Arch Ribs & Crown Longerons", "function": "Secondary loft support", "material": { "designation": "Aluminum / composite frame class", "type": "Secondary structure", "status": "ESTIMATED" }, "manufacturing_process": "Formed sheet / CNC rib", "status": "DOCUMENTED" }],
+  "materials": [{ "material_id": "MAT-AL-LI-2195", "designation": "Aerospace aluminum alloy class (representative)", "type": "Aluminum alloy", "rationale": "Exact alloy UNKNOWN; secondary fairing frames carry low primary flight loads.", "status": "ESTIMATED" }],
+  "engineering_properties": { "load_types": ["Aerodynamic Pressure", "Local Vibration"], "structural_role": "Secondary aerodynamic support frame", "dimensions_note": "ESTIMATED from Figure 3.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "PROP-PYLON-L-USCHORD", "target_name": "Upper Spar Chord", "interface_type": "Structural frame", "description": "Arch feet fasten to upper torque box chords.", "load_transfer": ["Aerodynamic"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Stretch forming", "CNC machining"], "joining_methods": ["Rivets & quarter-turn fairing fasteners"], "notes": "Designed for quick removable access to internal pylon piping." },
+  "educational_content": {
+    "basic_explanation": "This curved metal rib cage sits on top of the rectangular torque box to hold the smooth rounded nose shell of the pylon.",
+    "engineering_explanation": "Because primary engine loads stay inside the torque box underneath, the fairing attach structure can be made much lighter — optimized solely for aerodynamic pressure and vibration.",
+    "advanced_explanation": "Decoupling primary load structure from aerodynamic loft avoids parasitic load attraction through thin fairing skins and simplifies battle/bird-strike repair.",
+    "engineering_significance": "Distinctive curved cage silhouette in A220 Figure 3.",
+    "manufacturing_notes": "Removable fairing panels attach with flush quick-release fasteners for line maintenance."
+  },
+  "drawings": [{ "title": "A220 Figure 3: Pylon", "figure_code": "CS1_CS3_5440_001", "asset_path": "/assets/aistudio/image_a2762268.png", "caption": "Forward Fairing Attach Structure explicitly labeled over the torque box.", "highlight_note": "Direct visual match." }],
+  "references": [{ "id": "REF-FIG3", "title": "A220 Figure 3: Pylon", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_a2762268.png" }],
+  "related_systems": ["Pylon System Interfaces", "Upper Spar Web"],
+  "data_confidence": "DOCUMENTED label; ESTIMATED material & geometry.",
+  "verification_status": "DOCUMENTED"
+}

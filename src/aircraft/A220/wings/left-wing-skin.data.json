@@ -1,0 +1,34 @@
+{
+  "component_id": "WING-L-SKIN",
+  "name": "Left Wing Outer Skin",
+  "short_name": "Wing Skin (LH)",
+  "ata_chapter": "ATA 57",
+  "alternative_names": ["CFRP Wing Covers", "Upper & Lower Wing Skins"],
+  "category": "Wing Assembly",
+  "subcategory": "Left Wing — External Shell",
+  "component_type": "Composite Aerodynamic Cover",
+  "aircraft_location": "Left wing root to blended winglet tip",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "Glass Reference Mode" },
+  "hierarchy": { "parent_id": "WING-L", "children": [], "depth": 3 },
+  "engineering_description": {
+    "purpose": "Translucent outer wing cover representing the A220's composite Resin Transfer Infusion (RTI) wing skins, revealing internal spars, ribs, stringers, and pylon mounts.",
+    "primary_functions": ["Generate aerodynamic lift profile", "Resist wing bending tension (lower skin) and compression (upper skin)", "Form integral wing fuel tank boundary"]
+  },
+  "constituent_parts": [{ "id": "WING-L-SKIN-COV", "name": "Upper & Lower Wing Covers", "function": "Bending & torsion skin panels", "material": { "designation": "CFRP (RTI epoxy composite)", "type": "Composite laminate", "status": "DOCUMENTED" }, "manufacturing_process": "Resin Transfer Infusion (RTI)", "status": "DOCUMENTED" }],
+  "materials": [{ "material_id": "MAT-CFRP-EPOXY", "designation": "Carbon-Fiber-Reinforced Polymer (RTI)", "type": "Carbon-fiber composite", "rationale": "Publicly documented Airbus A220 manufacturing innovation reducing wing weight and fastener count.", "status": "DOCUMENTED" }],
+  "engineering_properties": { "load_types": ["Aerodynamic Lift", "Bending", "Torsion", "Fuel Pressure"], "structural_role": "Primary wing cover skin", "dimensions_note": "ESTIMATED span ~34m tip-to-tip for educational model.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "WING-L-BOX", "target_name": "Left Wing Box Structure", "interface_type": "Fastened skin", "description": "Fastened/bonded to front spar, rear spar, and ribs.", "load_transfer": ["Bending", "Torsion"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Resin Transfer Infusion (RTI)", "Automated Fiber Placement", "Ultrasonic NDI"], "joining_methods": ["Co-infused stringers & mechanical spar fasteners"], "notes": "Exact laminate ply stack-ups are proprietary." },
+  "educational_content": {
+    "basic_explanation": "The wing skin gives the wing its smooth lifting shape and acts like the top and bottom walls of a long hollow beam holding aviation fuel inside.",
+    "engineering_explanation": "The Airbus A220 is notable for using Resin Transfer Infusion (RTI) carbon-fiber wing skins with co-infused stringers to cut weight and corrosion compared with conventional aluminum wings.",
+    "advanced_explanation": "Under upward 1g/2.5g aerodynamic lift, the upper wing skin acts in high compression (driving buckling & stringer sizing) while the lower skin acts in tension (driving fatigue and damage tolerance around access doors and pylon bolts).",
+    "engineering_significance": "Translucent shell exposes the full wing box and pylon attach interface.",
+    "manufacturing_notes": "RTI injects liquid resin into dry fiber preforms under vacuum inside heated tooling."
+  },
+  "references": [{ "id": "REF-A220-WING", "title": "A220 RTI Composite Wing Overview", "source": "Public manufacturer engineering releases", "type": "Manufacturer Public Info" }],
+  "related_systems": ["Left Wing Box", "Wing Fuel Tank", "Left Engine Pylon"],
+  "data_confidence": "DOCUMENTED RTI composite technology; ESTIMATED outer loft.",
+  "verification_status": "DOCUMENTED"
+}

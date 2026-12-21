@@ -1,0 +1,38 @@
+{
+  "component_id": "WING-L-CTRL",
+  "name": "Left Wing Flaps, Slats & Aileron",
+  "short_name": "Control Surfaces",
+  "ata_chapter": "ATA 27 / 57",
+  "alternative_names": ["High-Lift Devices", "Movable Wing Surfaces"],
+  "category": "Flight Control Systems",
+  "subcategory": "Left Wing Control Surfaces",
+  "component_type": "Movable Secondary Structures",
+  "aircraft_location": "Leading and trailing edges of left wing",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "Educational Representation" },
+  "hierarchy": { "parent_id": "WING-L", "children": [], "depth": 3 },
+  "engineering_description": {
+    "purpose": "Movable aerodynamic surfaces providing roll authority (ailerons) and high-lift chord/camber augmentation during takeoff and landing (slats and flaps).",
+    "primary_functions": ["Generate roll moments (aileron)", "Increase maximum lift coefficient C_Lmax at low speed (flaps & slats)"]
+  },
+  "constituent_parts": [
+    { "id": "WING-L-FLAPS", "name": "Trailing-Edge Flaps", "function": "Aft high-lift camber extension", "material": { "designation": "Composite / aluminum honeycomb", "type": "Sandwich structure", "status": "EDUCATIONAL" }, "manufacturing_process": "Autoclave bonding", "status": "EDUCATIONAL" },
+    { "id": "WING-L-SLATS", "name": "Leading-Edge Slats", "function": "Delays leading-edge flow separation", "material": { "designation": "Aluminum alloy class", "type": "Metallic alloy", "status": "EDUCATIONAL" }, "manufacturing_process": "Stretch forming", "status": "EDUCATIONAL" },
+    { "id": "WING-L-AIL", "name": "Outboard Aileron", "function": "Roll flight control", "material": { "designation": "CFRP sandwich class", "type": "Composite", "status": "EDUCATIONAL" }, "manufacturing_process": "Composite layup", "status": "EDUCATIONAL" }
+  ],
+  "materials": [{ "material_id": "MAT-GFRP-HONEYCOMB", "designation": "Composite honeycomb sandwich class", "type": "Honeycomb sandwich", "rationale": "High stiffness-to-weight to resist control-surface flutter.", "status": "EDUCATIONAL" }],
+  "engineering_properties": { "load_types": ["Aerodynamic Hinge Moments", "Flutter Stiffness", "Bird Strike (Slats)"], "structural_role": "Movable aerodynamic control surfaces", "dimensions_note": "ESTIMATED geometry.", "mass_note": "UNKNOWN" },
+  "connections": [{ "target_id": "WING-L-BOX", "target_name": "Left Wing Box Structure", "interface_type": "Hinge / actuator", "description": "Mounted via flap tracks, slat rails, and rear-spar hinges.", "load_transfer": ["Aerodynamic"], "status": "DOCUMENTED" }],
+  "load_paths": [],
+  "manufacturing": { "processes": ["Honeycomb bonding", "Composite curing"], "joining_methods": ["Hydraulic actuator clevises & track rollers"], "notes": "Individual flaps, slats, and spoilers can be split into standalone modules in Phase 4." },
+  "educational_content": {
+    "basic_explanation": "Flaps slide out the back of the wing and slats slide forward on the front to help the plane fly slower during takeoff and landing. The aileron near the wingtip banks the plane left or right.",
+    "engineering_explanation": "High-lift devices increase both effective wing area and maximum airfoil camber, creating a clean slot that re-energizes the boundary layer and delays stall.",
+    "advanced_explanation": "Aileron mass balance and torsional stiffness must prevent aeroelastic control reversal and flutter across the entire dive-speed envelope (V_D).",
+    "engineering_significance": "Connects flight controls (ATA 27) directly to the wing rear spar.",
+    "manufacturing_notes": "Smooth surface tolerances preserve transonic drag performance."
+  },
+  "references": [{ "id": "REF-RAYMER", "title": "Aircraft Design: A Conceptual Approach", "source": "D.P. Raymer", "type": "Textbook" }],
+  "related_systems": ["Hydraulic Actuators", "Left Wing Box"],
+  "data_confidence": "EDUCATIONAL model; exact A220 flap track stations UNKNOWN.",
+  "verification_status": "EDUCATIONAL"
+}

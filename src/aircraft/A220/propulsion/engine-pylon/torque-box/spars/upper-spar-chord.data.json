@@ -1,0 +1,51 @@
+{
+  "component_id": "PROP-PYLON-L-USCHORD",
+  "name": "Upper Spar Chord",
+  "short_name": "Upper Spar Chord",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Upper Corner Longerons", "Upper Boom Cap", "Upper Flange Chord"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Torque Box",
+  "component_type": "Primary Structural Member",
+  "aircraft_location": "Left and right upper longitudinal corners of the pylon torque box",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figure 4" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L-TBOX", "children": [], "depth": 4 },
+  "engineering_description": {
+    "purpose": "Concentrated longitudinal axial flanges tying the upper spar web to the left and right side skins while carrying peak bending tension and compression.",
+    "primary_functions": ["Carry primary bending axial load (M·y / I)", "Join vertical side skins to horizontal upper spar web", "Transfer shear flow smoothly along fastener lines"]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-USCHORD-LH", "name": "Port Upper Chord", "function": "Port axial bending boom", "material": { "designation": "Titanium alloy class", "type": "Metallic alloy", "status": "DOCUMENTED" }, "manufacturing_process": "CNC machining from extrusion/forging", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-USCHORD-RH", "name": "Starboard Upper Chord", "function": "Starboard axial bending boom", "material": { "designation": "Titanium alloy class", "type": "Metallic alloy", "status": "DOCUMENTED" }, "manufacturing_process": "CNC machining from extrusion/forging", "status": "DOCUMENTED" }
+  ],
+  "materials": [{ "material_id": "MAT-TI-6AL4V", "designation": "Ti-6Al-4V (representative class)", "type": "Titanium alloy", "rationale": "High fatigue endurance under cyclic engine thrust and vertical gust bending.", "status": "DOCUMENTED" }],
+  "engineering_properties": {
+    "load_types": ["Axial Tension", "Axial Compression", "Shear Transfer"],
+    "structural_role": "Bending boom / longeron",
+    "critical_failure_modes": ["Fastener-line fatigue", "Local flange crippling in compression"],
+    "dimensions_note": "ESTIMATED cross-section and rivet spacing.",
+    "mass_note": "UNKNOWN"
+  },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-USWEB", "target_name": "Upper Spar Web", "interface_type": "Fastened skin", "description": "Continuous bolted/riveted flange seam.", "load_transfer": ["Shear"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-PYLON-L-SKIN-R", "target_name": "Right Side Skin", "interface_type": "Fastened skin", "description": "Vertical leg joins the upper edge of the side skin.", "load_transfer": ["Shear", "Axial"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [],
+  "manufacturing": {
+    "processes": ["Forging / extrusion", "Multi-axis CNC contouring"],
+    "joining_methods": ["Double-row interference-fit titanium fasteners"],
+    "notes": "Edge distance (e/D ≥ 2.0) and wet sealant installation govern joint durability."
+  },
+  "educational_content": {
+    "basic_explanation": "Spar chords are the strong corner rails running the length of the pylon box. They do the heavy lifting when the engine pulls forward or bounces up and down.",
+    "engineering_explanation": "In idealized boom-skin aircraft structures, bending moments are resisted mainly as tension/compression forces inside corner booms (chords), while the thin webs between them carry shear flow.",
+    "advanced_explanation": "Normal bending stress σ_z = M_x · y / I_xx peaks at the extreme fibers — precisely where the upper and lower spar chords sit. Fastener spacing pitch p must prevent inter-rivet buckling of the attached skin between consecutive bolts.",
+    "engineering_significance": "Corner chords preserve structural continuity across multiple intermediate frames.",
+    "manufacturing_notes": "Close-tolerance CNC tapering matches flange area to the local bending moment diagram for minimal mass."
+  },
+  "drawings": [{ "title": "A220 Figure 4: Pylon Torque Box", "figure_code": "ATA 54-50 Fig. 4", "asset_path": "/assets/aistudio/image_8c3994ae.png", "caption": "Upper Spar Chord explicitly called out along the top right edge.", "highlight_note": "Fastener rows rendered via InstancedMesh." }],
+  "references": [{ "id": "REF-FIG4", "title": "A220 54-50 Pylons — Figure 4", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_8c3994ae.png" }],
+  "related_systems": ["Upper Spar Web", "Torque Box Side Skins"],
+  "data_confidence": "DOCUMENTED label; ESTIMATED section; UNKNOWN fastener spec.",
+  "verification_status": "DOCUMENTED"
+}

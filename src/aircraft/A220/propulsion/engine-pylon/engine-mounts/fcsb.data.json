@@ -1,0 +1,71 @@
+{
+  "component_id": "PROP-PYLON-L-FCSB",
+  "name": "Fan Cowling Support Beam (FCSB)",
+  "short_name": "FCSB",
+  "ata_chapter": "ATA 54-50",
+  "alternative_names": ["Forward Cowl Support Beam", "Fan Cowl Hinge Beam"],
+  "category": "Propulsion Assembly",
+  "subcategory": "Engine Pylon — Forward Structure",
+  "component_type": "Cantilevered Support Beam & Fairing Assembly",
+  "aircraft_location": "Forward cantilever extending ahead of FEMB along the top crown of the fan nacelle",
+  "aircraft_reference": { "manufacturer": "Airbus", "aircraft": "A220", "configuration": "ATA 54-50 Figures 3 & 7" },
+  "hierarchy": { "parent_id": "PROP-PYLON-L", "children": [], "depth": 3 },
+  "engineering_description": {
+    "purpose": "Cantilevered forward box-truss beam bolted to the front face of FEMB and stabilized by twin diagonal tie rods. It carries the hinged nacelle fan cowls, provides an inlet cowling maintenance sling point, and is enclosed by the removable Thumbnail Fairing.",
+    "primary_functions": [
+      "Support left and right hinged fan cowl doors in flight and during ground maintenance",
+      "Transfer aerodynamic cowl suction and wind-open bending loads via twin FCSB Tie Rods into FEMB",
+      "Provide the forward Inlet Cowling Sling Attach Point for hoist rigging",
+      "Smooth airflow above the forward beam under the removable Thumbnail Fairing"
+    ]
+  },
+  "constituent_parts": [
+    { "id": "PROP-PYLON-L-FCSB-RAIL", "name": "Port & Starboard Hinge Rails", "function": "Primary longitudinal side beams with perimeter fastener flanges", "material": { "designation": "Aluminum / titanium alloy class", "type": "Metallic alloy", "status": "UNKNOWN" }, "manufacturing_process": "CNC machining", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FCSB-HINGE", "name": "Fan Cowling Hinge Fittings", "function": "Outboard lower clevis brackets anchoring the hinged fan cowl doors", "material": { "designation": "Titanium / CRES alloy class", "type": "Metallic forging", "status": "ESTIMATED" }, "manufacturing_process": "Forging + CNC boring", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FCSB-RODS", "name": "FCSB Tie Rods (2x)", "function": "Diagonal tension/compression struts reacting cantilever bending back to FEMB upper lugs", "material": { "designation": "Titanium / high-strength steel rod class", "type": "Metallic strut", "status": "ESTIMATED" }, "manufacturing_process": "Machined tube + threaded end clevises", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FCSB-SLING", "name": "Inlet Cowling Sling Attach Point", "function": "Reinforced lifting boss used to sling the engine inlet cowl during maintenance", "material": { "designation": "Titanium alloy class with CRES bushing", "type": "Machined lug", "status": "ESTIMATED" }, "manufacturing_process": "CNC machining + press-fit bushing", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FCSB-FAIRING", "name": "Thumbnail Fairing", "function": "Removable aerodynamic upper fairing covering the FCSB cavity and tie rods", "material": { "designation": "Metallic / composite fairing panel class", "type": "Removable fairing", "status": "UNKNOWN" }, "manufacturing_process": "Stretch/composite forming + fastener array", "status": "DOCUMENTED" },
+    { "id": "PROP-PYLON-L-FCSB-RIB", "name": "Internal Bulkheads & Floor Tray", "function": "Lateral torsional bracing with lightening cutouts for service routing", "material": { "designation": "Metallic alloy sheet / forging", "type": "Metallic alloy", "status": "UNKNOWN" }, "manufacturing_process": "Sheet forming / CNC", "status": "EDUCATIONAL" }
+  ],
+  "materials": [
+    { "material_id": "MAT-TI-6AL4V", "designation": "Aerospace titanium / aluminum alloy class (exact spec UNKNOWN)", "type": "Metallic alloy", "rationale": "Selected for stiffness-to-weight in forward cantilever above the fan case.", "status": "ESTIMATED" }
+  ],
+  "engineering_properties": {
+    "load_types": ["Cantilever Bending", "Tie-Rod Axial Tension/Compression", "Torsion", "Hinge Point Loads", "Aerodynamic Suction"],
+    "structural_role": "Forward cowl support structure",
+    "dimensions_note": "ESTIMATED from Figures 3 & 7.",
+    "mass_note": "UNKNOWN"
+  },
+  "connections": [
+    { "target_id": "PROP-PYLON-L-FEMB", "target_name": "Forward Engine Mount Bulkhead (FEMB)", "interface_type": "Flange + twin tie rods", "description": "Rear flange bolts to FEMB FCSB Attachment Flange while twin FCSB Tie Rods connect to FEMB upper attach fittings.", "load_transfer": ["Bending", "Vertical Shear", "Axial"], "status": "DOCUMENTED" },
+    { "target_id": "PROP-ENG-L-NAC", "target_name": "Left Engine Nacelle", "interface_type": "Hinge / sling point", "description": "Fan cowl doors pivot on the Fan Cowling Hinge Fittings; inlet cowl lifts from the Inlet Cowling Sling Attach Point.", "load_transfer": ["Aerodynamic", "Maintenance"], "status": "DOCUMENTED" }
+  ],
+  "load_paths": [
+    { "from_id": "PROP-PYLON-L-FCSB", "to_id": "PROP-PYLON-L-FEMB", "load_type": "Axial", "description": "Twin diagonal FCSB Tie Rods carry cantilevered fan cowl bending into FEMB upper attach lugs.", "status": "EDUCATIONAL", "points": [[-5.6, -0.78, 3.36], [-5.6, -0.44, 2.60]] }
+  ],
+  "manufacturing": {
+    "processes": ["CNC machining", "Sheet forming", "Rivet assembly"],
+    "joining_methods": ["Perimeter shear bolts to FEMB", "Clevis tie-rod pins", "Hinge pins", "Removable Thumbnail Fairing fasteners"],
+    "notes": "Removable Thumbnail Fairing allows rapid access to tie rods, inlet sling boss, and overhead engine service lines."
+  },
+  "educational_content": {
+    "basic_explanation": "FCSB stands for Fan Cowling Support Beam. It sticks out forward over the engine fan like a braced shelf held up by two diagonal tie rods, supporting the hinged side doors mechanics open to service the engine, all tucked smoothly beneath a removable cover called the Thumbnail Fairing.",
+    "engineering_explanation": "As illustrated in Figure 7, the twin FCSB Tie Rods form a triangulated truss with FEMB and the forward box beam—drastically reducing root bending moment compared to a pure cantilever. The open-bay layout exposes the Inlet Cowling Sling Attach Point while carrying fan cowl hinge loads along the lower outboard edges.",
+    "advanced_explanation": "Adding upper diagonal tension stays creates a statically indeterminate triangulated frame where cantilever bending M(z) splits into a force couple between the lower flange compression bearing at FEMB and axial tension in the FCSB Tie Rods. Fastener rows around the Thumbnail Fairing transfer local aerodynamic pressure loads without adding primary torsional stiffness.",
+    "engineering_significance": "Directly documented across A220 Figures 3, 6, and 7.",
+    "manufacturing_notes": "Tight hinge-axis collinearity across all outboard Fan Cowling Hinge Fittings ensures binding-free opening of large composite fan cowl doors."
+  },
+  "drawings": [
+    { "title": "A220 Figure 7: Fan Cowling Support Beam", "figure_code": "ATA 54-50 Fig. 7", "asset_path": "/assets/aistudio/image_796add8e.png", "caption": "Shows Thumbnail Fairing, FCSB Tie Rods, Inlet Cowling Sling Attach Point, Fan Cowling Hinge Fittings, and FEMB interface.", "highlight_note": "Direct visual match." },
+    { "title": "A220 Figure 6: Engine Mounts", "figure_code": "ATA 54-50 Fig. 6 (A)", "asset_path": "/assets/aistudio/image_294a6a10.png", "caption": "Shows mating FCSB Attachment Flange and Tie Rod Attach Fittings on FEMB.", "highlight_note": "Interface reference." },
+    { "title": "A220 Figure 3: Pylon", "figure_code": "CS1_CS3_5440_001", "asset_path": "/assets/aistudio/image_a2762268.png", "caption": "FCSB clearly labeled forward of FEMB with hinge knuckles visible along bottom edge.", "highlight_note": "Overview match." }
+  ],
+  "references": [
+    { "id": "REF-FIG7", "title": "A220 Figure 7: Fan Cowling Support Beam", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_796add8e.png" },
+    { "id": "REF-FIG6", "title": "A220 Figure 6: Engine Mounts", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_294a6a10.png" },
+    { "id": "REF-FIG3", "title": "A220 Figure 3: Pylon", "source": "User-supplied illustration", "type": "AMM Illustration", "asset_path": "/assets/aistudio/image_a2762268.png" }
+  ],
+  "related_systems": ["FEMB", "Thumbnail Fairing", "Nacelle Fan Cowls", "Inlet Cowl"],
+  "data_confidence": "DOCUMENTED naming and assembly layout (Figs. 3, 6 & 7); ESTIMATED geometry; UNKNOWN OEM alloy.",
+  "verification_status": "DOCUMENTED"
+}

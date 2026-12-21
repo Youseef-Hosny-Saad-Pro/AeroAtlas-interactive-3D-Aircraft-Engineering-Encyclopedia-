@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "verification_levels": [
+    {
+      "code": "VERIFIED",
+      "label": "Verified",
+      "description": "Directly supported by authoritative OEM engineering documentation, structural repair manuals, or certified type data."
+    },
+    {
+      "code": "DOCUMENTED",
+      "label": "Documented",
+      "description": "Supported by reliable published engineering illustrations (such as the provided A220 AMM Figure 3 & Figure 4) or standard aerospace engineering literature."
+    },
+    {
+      "code": "EDUCATIONAL",
+      "label": "Educational",
+      "description": "Simplified conceptual 3D representation or textbook explanation designed to clarify structural organization and mechanics."
+    },
+    {
+      "code": "ESTIMATED",
+      "label": "Estimated",
+      "description": "Proportional geometry, coordinates, or property range approximated from typical commercial aircraft practice — NOT proprietary OEM data."
+    },
+    {
+      "code": "UNKNOWN",
+      "label": "Unknown",
+      "description": "Specific detail (exact alloy grade, thickness, bolt torque, load limit, or proprietary process) is not publicly confirmed and requires OEM verification."
+    }
+  ],
+  "id_convention": {
+    "pattern": "<ATA/DOMAIN>-<SUBASSEMBLY>-<ELEMENT>[-<INDEX>]",
+    "examples": [
+      "ACFT-A220 (Level 1 Complete Aircraft)",
+      "PROP-PYLON-L (Level 3 Left Engine Pylon Assembly)",
+      "PROP-PYLON-L-TBOX (Level 4 Pylon Torque Box Subassembly)",
+      "PROP-PYLON-L-FEMB (Level 5 Forward Engine Mount Bulkhead)",
+      "PROP-PYLON-L-FIT-R1 (Level 5 Wing Attach Fitting R1)"
+    ]
+  },
+  "primary_categories": [
+    { "id": "CAT-01", "number": 1, "name": "Fuselage Assembly", "ata_chapter": "ATA 53" },
+    { "id": "CAT-02", "number": 2, "name": "Wing Assembly", "ata_chapter": "ATA 57" },
+    { "id": "CAT-03", "number": 3, "name": "Empennage Assembly", "ata_chapter": "ATA 55" },
+    { "id": "CAT-04", "number": 4, "name": "Propulsion Assembly", "ata_chapter": "ATA 54 / 71–78" },
+    { "id": "CAT-05", "number": 5, "name": "Landing Gear Assembly", "ata_chapter": "ATA 32" },
+    { "id": "CAT-06", "number": 6, "name": "Flight Control Systems", "ata_chapter": "ATA 27" },
+    { "id": "CAT-07", "number": 7, "name": "Hydraulic Systems", "ata_chapter": "ATA 29" },
+    { "id": "CAT-08", "number": 8, "name": "Electrical Systems", "ata_chapter": "ATA 24" },
+    { "id": "CAT-09", "number": 9, "name": "Fuel Systems", "ata_chapter": "ATA 28" },
+    { "id": "CAT-10", "number": 10, "name": "Pneumatic and Bleed Air Systems", "ata_chapter": "ATA 36" },
+    { "id": "CAT-11", "number": 11, "name": "Environmental Control Systems", "ata_chapter": "ATA 21" },
+    { "id": "CAT-12", "number": 12, "name": "Avionics and Navigation Systems", "ata_chapter": "ATA 34 / 42" },
+    { "id": "CAT-13", "number": 13, "name": "Flight Deck and Cockpit", "ata_chapter": "ATA 31 / 25" },
+    { "id": "CAT-14", "number": 14, "name": "Cabin and Interior Systems", "ata_chapter": "ATA 25" },
+    { "id": "CAT-15", "number": 15, "name": "Doors, Hatches and Emergency Systems", "ata_chapter": "ATA 52" },
+    { "id": "CAT-16", "number": 16, "name": "Secondary Structures and Equipment Installations", "ata_chapter": "ATA 53–57" }
+  ]
+}
